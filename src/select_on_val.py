@@ -49,6 +49,7 @@ def main() -> int:
     labels = np.asarray([y for _, y in items])
 
     rows = []
+    strict = []  # đối chiếu với tiêu chí recall 0.90 của bản trước
     for name, kind, weights, cfg_path in CANDIDATES:
         cfg = load_config(cfg_path)
         cidx = int(cfg.get("collision_idx", cfg["classes"].index("collision")))
@@ -56,6 +57,7 @@ def main() -> int:
         probs = predict_images(model, kind, paths, int(cfg["img_size"]), cidx, device)
         thr, met = pick_threshold(probs, labels, args.recall_target)
         rows.append((name, kind, weights, thr, met))
+        strict.append((name, *pick_threshold(probs, labels, 0.90)))
         print(f"{name}: ngưỡng {thr:.2f} recall={met['recall']:.3f} "
               f"precision={met['precision']:.3f} f1={met['f1']:.3f}")
 
@@ -69,6 +71,14 @@ def main() -> int:
         lines.append(f"| {name} | {thr:.2f} | {m['recall']:.3f} | {m['precision']:.3f} "
                      f"| {m['f1']:.3f} | {m['accuracy']:.3f} |")
     lines += ["", f"Chọn: {best[0]} với ngưỡng {best[3]:.2f}."]
+    lines += ["", "## Đối chiếu: nếu giữ tiêu chí recall val >= 0.90 của bản trước", "",
+              "| Cấu hình | Ngưỡng | Recall | Precision | F1 | Đạt 0.90 |",
+              "|---|---:|---:|---:|---:|---|"]
+    for name, thr, m in strict:
+        lines.append(f"| {name} | {thr:.2f} | {m['recall']:.3f} | {m['precision']:.3f} "
+                     f"| {m['f1']:.3f} | {'có' if m['recall'] >= 0.90 else 'không'} |")
+    alt = max(strict, key=lambda r: (r[2]["recall"] >= 0.90, r[2]["f1"]))
+    lines += ["", f"Với tiêu chí 0.90 sẽ chọn: {alt[0]} với ngưỡng {alt[1]:.2f}."]
     (DOCS / "val-selection.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     final_model = MODELS / "collision.pt"

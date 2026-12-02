@@ -38,7 +38,7 @@ File zip và ảnh giải nén đặt **ngoài Git** (`data/kaggle/` đã đư�
    tiếp phần lớn là cảnh khác nhau, nên rò rỉ chủ yếu được kiểm bằng ảnh gần trùng:
    `src/check_leakage.py` chỉ thấy 1/573 ảnh test gần trùng train (`docs/leakage-check.txt`).
 4. **Train**: fine-tune MobileNetV3-Small (ImageNet) trên train; cấu hình và ngưỡng chọn trên
-   val theo từng ảnh (`src/select_on_val.py`); test chỉ đo một lượt (`src/evaluate_final.py`).
+   val theo từng ảnh (`src/select_on_val.py`); test đo với cấu hình đã chốt (`src/evaluate_final.py`), lịch sử đo ở mục 6 của REPORT.
 
 ## Riêng tư
 

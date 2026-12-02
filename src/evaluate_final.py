@@ -1,4 +1,4 @@
-"""Đo mô hình đã chốt trên test MỘT lượt; ghi số liệu, khoảng tin cậy và ảnh lỗi.
+"""Đo mô hình đã chốt trên test; ghi số liệu, khoảng tin cậy và ảnh lỗi.
 
 Mặc định đo theo từng ảnh (`--unit image`), là đơn vị trung thực cho app vì ảnh có ID
 liên tiếp phần lớn không cùng video. `--unit seq3` tái tạo con số cũ của cấu hình 3

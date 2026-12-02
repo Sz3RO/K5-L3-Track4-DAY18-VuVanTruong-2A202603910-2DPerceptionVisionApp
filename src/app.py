@@ -125,6 +125,7 @@ def main() -> int:
     recent: deque[bool] = deque(maxlen=n_frames)
     writer = None
     last_alert = -1e9
+    prev_name = ""
     events: list[dict] = []
     per_image: dict[str, tuple[str, float, bool]] = {}
     anon_cache: dict[str, np.ndarray] = {}
@@ -135,6 +136,11 @@ def main() -> int:
         if args.max_frames and idx >= args.max_frames:
             break
         t = idx / fps
+        if name != prev_name:
+            # Ảnh mới là cảnh độc lập: không mang chuỗi frame và cooldown từ ảnh trước sang.
+            recent.clear()
+            last_alert = -1e9
+            prev_name = name
         x = to_tensor(Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)), size)
         if kind == "temporal":
             if args.image_dir:

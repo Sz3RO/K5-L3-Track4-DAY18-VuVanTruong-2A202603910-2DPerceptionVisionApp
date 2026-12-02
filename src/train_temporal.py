@@ -3,7 +3,7 @@
 Bộ 3 ảnh là 3 ảnh cùng lớp có ID gần nhau (phần lớn KHÔNG cùng video, xem REPORT).
 Script chỉ train và ghi weights/log; không đọc test. Sau đó chạy:
     src/select_on_val.py   (so sánh theo từng ảnh trên val, chốt ngưỡng)
-    src/evaluate_final.py  (đo test một lượt)
+    src/evaluate_final.py  (đo test với cấu hình đã chốt)
 
 Chạy:
     .venv/bin/python src/train_temporal.py --epochs 6

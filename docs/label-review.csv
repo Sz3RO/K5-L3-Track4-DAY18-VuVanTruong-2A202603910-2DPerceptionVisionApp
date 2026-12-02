@@ -1,0 +1,574 @@
+image,source,split,original_label,reviewed_label,decision,status,reason
+00170.jpg,test/collision/00170.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+00178.jpg,test/collision/00178.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh","BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Đêm tối, không thấy dấu hiệu va chạm trong khung hình."
+00179.jpg,test/collision/00179.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+00202.jpg,test/normal/00202.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00205.jpg,test/normal/00205.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00206.jpg,test/normal/00206.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ. Xe tải vàng đi rất gần; dễ nhầm nhưng không có va chạm rõ.
+00207.jpg,test/collision/00207.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+00282.jpg,test/normal/00282.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00285.jpg,test/normal/00285.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00287.jpg,test/normal/00287.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00320.jpg,test/normal/00320.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00326.jpg,test/normal/00326.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00423.jpg,test/normal/00423.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00425.jpg,test/normal/00425.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00492.jpg,test/normal/00492.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00494.jpg,test/normal/00494.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00499.jpg,test/normal/00499.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00743.jpg,test/normal/00743.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00782.jpg,test/collision/00782.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+00783.jpg,test/normal/00783.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00784.jpg,test/normal/00784.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00785.jpg,test/collision/00785.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+00786.jpg,test/collision/00786.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+00811.jpg,test/normal/00811.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00816.jpg,test/collision/00816.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+00818.jpg,test/collision/00818.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+00852.jpg,test/normal/00852.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00854.jpg,test/normal/00854.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00859.jpg,test/collision/00859.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+00870.jpg,test/normal/00870.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00871.jpg,test/normal/00871.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00873.jpg,test/collision/00873.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh","BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Đêm, đèn pha chói; không xác nhận được va chạm từ một ảnh."
+00874.jpg,test/normal/00874.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00876.jpg,test/collision/00876.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+00881.jpg,test/normal/00881.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00888.jpg,test/normal/00888.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+00941.jpg,test/normal/00941.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01000.jpg,test/normal/01000.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01005.jpg,test/normal/01005.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01007.jpg,test/collision/01007.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+01016.jpg,test/collision/01016.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh","BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Ngã tư đông, có người đi bộ; không thấy va chạm rõ."
+01017.jpg,test/normal/01017.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01023.jpg,test/collision/01023.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+01024.jpg,test/collision/01024.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+01027.jpg,test/normal/01027.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01028.jpg,test/collision/01028.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+01150.jpg,test/normal/01150.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01151.jpg,test/normal/01151.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01155.jpg,test/collision/01155.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+01157.jpg,test/normal/01157.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01164.jpg,test/normal/01164.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01167.jpg,test/normal/01167.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01169.jpg,test/normal/01169.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01188.jpg,test/normal/01188.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01255.jpg,test/collision/01255.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh","BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Cao tốc ban đêm, chỉ thấy xe phía trước."
+01342.jpg,test/normal/01342.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01344.jpg,test/normal/01344.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01420.jpg,test/normal/01420.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01421.jpg,test/normal/01421.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01426.jpg,test/normal/01426.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01428.jpg,test/normal/01428.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01429.jpg,test/collision/01429.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh","BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Xe phía trước có đèn sáng, không thấy cú chạm."
+01430.jpg,test/normal/01430.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01432.jpg,test/normal/01432.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01433.jpg,test/collision/01433.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh","BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Đường tuyết, xe đan xen; không xác nhận được va chạm."
+01441.jpg,test/normal/01441.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01444.jpg,test/normal/01444.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01465.jpg,test/normal/01465.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01467.jpg,test/normal/01467.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ. Bám sát SUV bật đèn phanh; dễ báo giả.
+01469.jpg,test/collision/01469.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+01583.jpg,test/normal/01583.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01586.jpg,test/normal/01586.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01713.jpg,test/collision/01713.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh","BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Cao tốc tối, không có dấu hiệu va chạm rõ."
+01716.jpg,test/normal/01716.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01717.jpg,test/collision/01717.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+01722.jpg,test/normal/01722.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01724.jpg,test/normal/01724.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01725.jpg,test/normal/01725.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01761.jpg,test/normal/01761.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01764.jpg,test/normal/01764.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01768.jpg,test/normal/01768.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01769.jpg,test/normal/01769.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01772.jpg,test/normal/01772.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01775.jpg,test/collision/01775.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh","BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Phố đêm, nhiều đèn đỏ; không xác nhận được va chạm."
+01778.jpg,test/normal/01778.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01779.jpg,test/normal/01779.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01854.jpg,test/collision/01854.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh","BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Đêm mưa, xe phía trước; không thấy va chạm rõ."
+01855.jpg,test/normal/01855.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01856.jpg,test/collision/01856.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh","BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Đêm mưa, đường ướt; không xác nhận được va chạm."
+01954.jpg,test/normal/01954.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01956.jpg,test/normal/01956.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01958.jpg,test/normal/01958.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01972.jpg,test/collision/01972.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh","BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Đêm, xe phía trước; không thấy cú chạm."
+01973.jpg,test/normal/01973.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01975.jpg,test/normal/01975.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01976.jpg,test/collision/01976.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh","BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Đường tuyết, giao thông bình thường."
+01977.jpg,test/normal/01977.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+01979.jpg,test/normal/01979.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02133.jpg,test/normal/02133.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02134.jpg,test/normal/02134.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02136.jpg,test/normal/02136.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02138.jpg,test/normal/02138.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02220.jpg,test/normal/02220.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02223.jpg,test/normal/02223.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02227.jpg,test/normal/02227.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02229.jpg,test/collision/02229.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh","BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Xe cộ đông, không thấy va chạm rõ."
+02363.jpg,test/normal/02363.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02367.jpg,test/normal/02367.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02368.jpg,test/normal/02368.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02431.jpg,test/normal/02431.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02433.jpg,test/normal/02433.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02439.jpg,test/normal/02439.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02441.jpg,test/normal/02441.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02445.jpg,test/normal/02445.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02449.jpg,test/normal/02449.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02450.jpg,test/normal/02450.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02451.jpg,test/normal/02451.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02452.jpg,test/normal/02452.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02502.jpg,test/normal/02502.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02504.jpg,test/collision/02504.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh","BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Cao tốc đêm, không thấy dấu hiệu va chạm."
+02506.jpg,test/collision/02506.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+02507.jpg,test/normal/02507.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02509.jpg,test/normal/02509.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02580.jpg,test/collision/02580.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+02581.jpg,test/normal/02581.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02582.jpg,test/normal/02582.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02584.jpg,test/collision/02584.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+02587.jpg,test/collision/02587.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+02589.jpg,test/collision/02589.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+02592.jpg,test/collision/02592.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+02594.jpg,test/normal/02594.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02597.jpg,test/normal/02597.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02598.jpg,test/normal/02598.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02732.jpg,test/collision/02732.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+02733.jpg,test/collision/02733.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+02735.jpg,test/normal/02735.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02736.jpg,test/collision/02736.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+02737.jpg,test/collision/02737.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+02738.jpg,test/normal/02738.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02739.jpg,test/collision/02739.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+02950.jpg,test/normal/02950.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02962.jpg,test/normal/02962.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02965.jpg,test/normal/02965.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02968.jpg,test/normal/02968.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02980.jpg,test/normal/02980.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+02982.jpg,test/normal/02982.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03081.jpg,test/normal/03081.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03082.jpg,test/normal/03082.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03083.jpg,test/normal/03083.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03085.jpg,test/normal/03085.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03123.jpg,test/normal/03123.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03126.jpg,test/normal/03126.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03170.jpg,test/normal/03170.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03176.jpg,test/normal/03176.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03265.jpg,test/collision/03265.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+03266.jpg,test/collision/03266.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+03306.jpg,test/normal/03306.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03401.jpg,test/normal/03401.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03402.jpg,test/collision/03402.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+03407.jpg,test/normal/03407.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03415.jpg,test/normal/03415.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03416.jpg,test/normal/03416.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03418.jpg,test/normal/03418.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03430.jpg,test/collision/03430.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+03432.jpg,test/normal/03432.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03434.jpg,test/collision/03434.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+03525.jpg,test/normal/03525.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03770.jpg,test/collision/03770.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+03771.jpg,test/collision/03771.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+03772.jpg,test/normal/03772.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03773.jpg,test/collision/03773.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+03778.jpg,test/normal/03778.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03781.jpg,test/collision/03781.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+03784.jpg,test/normal/03784.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03789.jpg,test/normal/03789.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03831.jpg,test/normal/03831.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03838.jpg,test/collision/03838.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+03839.jpg,test/normal/03839.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03870.jpg,test/normal/03870.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03878.jpg,test/normal/03878.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+03879.jpg,test/normal/03879.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04053.jpg,test/normal/04053.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04054.jpg,test/collision/04054.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+04193.jpg,test/normal/04193.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04200.jpg,test/normal/04200.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04202.jpg,test/normal/04202.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04203.jpg,test/normal/04203.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04207.jpg,test/normal/04207.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04208.jpg,test/normal/04208.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04415.jpg,test/normal/04415.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04417.jpg,test/normal/04417.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04470.jpg,test/normal/04470.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04472.jpg,test/normal/04472.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04474.jpg,test/normal/04474.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04477.jpg,test/normal/04477.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04479.jpg,test/normal/04479.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04532.jpg,test/normal/04532.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04539.jpg,test/normal/04539.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04635.jpg,test/collision/04635.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+04668.jpg,test/collision/04668.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+04704.jpg,test/normal/04704.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04715.jpg,test/normal/04715.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04716.jpg,test/collision/04716.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+04717.jpg,test/collision/04717.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+04754.jpg,test/normal/04754.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04755.jpg,test/normal/04755.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04758.jpg,test/normal/04758.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04759.jpg,test/collision/04759.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+04830.jpg,test/normal/04830.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04833.jpg,test/normal/04833.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04861.jpg,test/normal/04861.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+04865.jpg,test/normal/04865.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05040.jpg,test/collision/05040.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05041.jpg,test/normal/05041.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05044.jpg,test/collision/05044.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05047.jpg,test/collision/05047.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05048.jpg,test/collision/05048.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05091.jpg,test/collision/05091.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05092.jpg,test/collision/05092.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05094.jpg,test/normal/05094.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05095.jpg,test/normal/05095.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05097.jpg,test/normal/05097.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05202.jpg,test/collision/05202.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05203.jpg,test/collision/05203.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05205.jpg,test/collision/05205.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05209.jpg,test/normal/05209.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05251.jpg,test/normal/05251.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05253.jpg,test/normal/05253.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05257.jpg,test/normal/05257.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05258.jpg,test/normal/05258.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05259.jpg,test/collision/05259.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05330.jpg,test/normal/05330.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05332.jpg,test/normal/05332.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05335.jpg,test/normal/05335.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05338.jpg,test/normal/05338.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05502.jpg,test/collision/05502.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05504.jpg,test/normal/05504.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05505.jpg,test/collision/05505.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05509.jpg,test/collision/05509.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05554.jpg,test/normal/05554.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05556.jpg,test/collision/05556.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05559.jpg,test/normal/05559.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05571.jpg,test/normal/05571.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05574.jpg,test/normal/05574.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05579.jpg,test/collision/05579.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05770.jpg,test/collision/05770.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05772.jpg,test/normal/05772.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05773.jpg,test/collision/05773.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05774.jpg,test/collision/05774.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05775.jpg,test/normal/05775.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05778.jpg,test/normal/05778.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05779.jpg,test/collision/05779.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05841.jpg,test/collision/05841.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05842.jpg,test/normal/05842.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+05843.jpg,test/collision/05843.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05844.jpg,test/collision/05844.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+05909.jpg,test/normal/05909.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06142.jpg,test/normal/06142.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06145.jpg,test/collision/06145.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06148.jpg,test/collision/06148.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06149.jpg,test/collision/06149.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06180.jpg,test/collision/06180.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06182.jpg,test/collision/06182.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06184.jpg,test/collision/06184.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06186.jpg,test/normal/06186.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06188.jpg,test/normal/06188.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06400.jpg,test/normal/06400.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06406.jpg,test/normal/06406.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06410.jpg,test/normal/06410.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06411.jpg,test/normal/06411.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06413.jpg,test/normal/06413.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06417.jpg,test/collision/06417.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06423.jpg,test/normal/06423.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06427.jpg,test/normal/06427.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06428.jpg,test/collision/06428.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06450.jpg,test/normal/06450.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06454.jpg,test/normal/06454.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06581.jpg,test/collision/06581.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06582.jpg,test/collision/06582.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06586.jpg,test/normal/06586.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06588.jpg,test/collision/06588.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06641.jpg,test/normal/06641.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06644.jpg,test/normal/06644.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06646.jpg,test/collision/06646.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06651.jpg,test/collision/06651.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06652.jpg,test/collision/06652.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06653.jpg,test/collision/06653.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06654.jpg,test/normal/06654.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06655.jpg,test/collision/06655.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06656.jpg,test/normal/06656.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,"Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ. Phố đêm đông xe, đèn phanh; dễ báo giả."
+06710.jpg,test/normal/06710.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06712.jpg,test/normal/06712.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06713.jpg,test/collision/06713.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06714.jpg,test/normal/06714.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06715.jpg,test/collision/06715.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06731.jpg,test/normal/06731.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06732.jpg,test/normal/06732.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06733.jpg,test/normal/06733.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06734.jpg,test/collision/06734.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06736.jpg,test/collision/06736.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06737.jpg,test/normal/06737.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06738.jpg,test/normal/06738.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06832.jpg,test/normal/06832.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06833.jpg,test/normal/06833.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06836.jpg,test/collision/06836.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06838.jpg,test/normal/06838.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06840.jpg,test/collision/06840.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06842.jpg,test/collision/06842.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06844.jpg,test/collision/06844.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06846.jpg,test/normal/06846.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06921.jpg,test/normal/06921.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06922.jpg,test/collision/06922.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06926.jpg,test/normal/06926.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06927.jpg,test/normal/06927.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06930.jpg,test/collision/06930.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06933.jpg,test/collision/06933.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06934.jpg,test/normal/06934.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06937.jpg,test/normal/06937.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+06938.jpg,test/collision/06938.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+06939.jpg,test/normal/06939.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07122.jpg,test/normal/07122.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07123.jpg,test/collision/07123.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07126.jpg,test/collision/07126.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh","BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Đường có tuyết, nhiều xe đậu; không xác nhận được va chạm."
+07127.jpg,test/collision/07127.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Cảnh tuyết tương tự 07126; không thấy cú chạm.
+07128.jpg,test/collision/07128.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Cảnh tuyết tương tự; không xác nhận được va chạm.
+07132.jpg,test/normal/07132.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07136.jpg,test/collision/07136.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07138.jpg,test/normal/07138.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07183.jpg,test/normal/07183.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07187.jpg,test/normal/07187.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07188.jpg,test/collision/07188.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07190.jpg,test/normal/07190.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07191.jpg,test/normal/07191.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07192.jpg,test/normal/07192.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07193.jpg,test/normal/07193.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07194.jpg,test/collision/07194.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07195.jpg,test/normal/07195.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07197.jpg,test/normal/07197.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07198.jpg,test/normal/07198.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07199.jpg,test/collision/07199.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07222.jpg,test/normal/07222.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07223.jpg,test/collision/07223.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07225.jpg,test/collision/07225.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07227.jpg,test/collision/07227.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07228.jpg,test/collision/07228.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07250.jpg,test/collision/07250.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07254.jpg,test/normal/07254.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07255.jpg,test/normal/07255.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07256.jpg,test/collision/07256.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07258.jpg,test/collision/07258.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07385.jpg,test/collision/07385.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07388.jpg,test/collision/07388.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07403.jpg,test/normal/07403.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07404.jpg,test/collision/07404.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07408.jpg,test/collision/07408.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07409.jpg,test/normal/07409.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07523.jpg,test/collision/07523.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07524.jpg,test/collision/07524.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07527.jpg,test/collision/07527.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07661.jpg,test/normal/07661.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07663.jpg,test/collision/07663.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07664.jpg,test/collision/07664.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07666.jpg,test/normal/07666.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07668.jpg,test/collision/07668.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07669.jpg,test/normal/07669.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07741.jpg,test/normal/07741.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07743.jpg,test/normal/07743.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07745.jpg,test/normal/07745.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07746.jpg,test/collision/07746.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07747.jpg,test/collision/07747.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07748.jpg,test/normal/07748.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07800.jpg,test/normal/07800.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07802.jpg,test/collision/07802.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07803.jpg,test/collision/07803.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07804.jpg,test/collision/07804.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07808.jpg,test/normal/07808.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07809.jpg,test/collision/07809.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07843.jpg,test/collision/07843.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07845.jpg,test/collision/07845.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07847.jpg,test/collision/07847.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07870.jpg,test/collision/07870.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07875.jpg,test/collision/07875.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07878.jpg,test/normal/07878.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07879.jpg,test/normal/07879.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07881.jpg,test/collision/07881.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07882.jpg,test/collision/07882.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07883.jpg,test/collision/07883.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07887.jpg,test/normal/07887.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07888.jpg,test/collision/07888.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07889.jpg,test/normal/07889.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+07914.jpg,test/collision/07914.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07961.jpg,test/collision/07961.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07962.jpg,test/collision/07962.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07965.jpg,test/collision/07965.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07968.jpg,test/collision/07968.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+07969.jpg,test/collision/07969.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08081.jpg,test/collision/08081.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08082.jpg,test/collision/08082.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08083.jpg,test/collision/08083.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08084.jpg,test/collision/08084.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08086.jpg,test/collision/08086.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08180.jpg,test/collision/08180.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08182.jpg,test/collision/08182.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08183.jpg,test/collision/08183.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08184.jpg,test/collision/08184.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08188.jpg,test/collision/08188.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08189.jpg,test/collision/08189.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08210.jpg,test/normal/08210.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08211.jpg,test/normal/08211.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08212.jpg,test/collision/08212.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08213.jpg,test/normal/08213.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08217.jpg,test/normal/08217.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08219.jpg,test/collision/08219.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08285.jpg,test/collision/08285.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08287.jpg,test/normal/08287.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08288.jpg,test/collision/08288.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08289.jpg,test/collision/08289.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08291.jpg,test/collision/08291.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08292.jpg,test/normal/08292.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08296.jpg,test/normal/08296.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08362.jpg,test/normal/08362.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08363.jpg,test/collision/08363.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08364.jpg,test/normal/08364.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08365.jpg,test/collision/08365.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08366.jpg,test/collision/08366.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08367.jpg,test/collision/08367.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08368.jpg,test/collision/08368.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08421.jpg,test/collision/08421.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08424.jpg,test/collision/08424.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08428.jpg,test/normal/08428.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08503.jpg,test/collision/08503.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08504.jpg,test/normal/08504.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08571.jpg,test/normal/08571.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08575.jpg,test/collision/08575.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08577.jpg,test/normal/08577.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08579.jpg,test/normal/08579.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08600.jpg,test/collision/08600.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08602.jpg,test/collision/08602.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08605.jpg,test/collision/08605.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08606.jpg,test/collision/08606.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08608.jpg,test/collision/08608.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08812.jpg,test/collision/08812.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08814.jpg,test/collision/08814.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08815.jpg,test/normal/08815.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08817.jpg,test/normal/08817.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08818.jpg,test/collision/08818.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08819.jpg,test/collision/08819.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08870.jpg,test/collision/08870.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08872.jpg,test/collision/08872.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08873.jpg,test/collision/08873.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08874.jpg,test/collision/08874.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08875.jpg,test/normal/08875.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08877.jpg,test/collision/08877.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08921.jpg,test/collision/08921.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08922.jpg,test/collision/08922.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08923.jpg,test/collision/08923.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08924.jpg,test/collision/08924.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08925.jpg,test/collision/08925.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08927.jpg,test/collision/08927.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08929.jpg,test/collision/08929.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08951.jpg,test/collision/08951.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08955.jpg,test/normal/08955.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08957.jpg,test/collision/08957.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08958.jpg,test/collision/08958.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08962.jpg,test/collision/08962.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08965.jpg,test/normal/08965.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+08966.jpg,test/collision/08966.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+08967.jpg,test/collision/08967.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09000.jpg,test/collision/09000.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09002.jpg,test/collision/09002.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09005.jpg,test/normal/09005.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09006.jpg,test/collision/09006.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09007.jpg,test/collision/09007.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09009.jpg,test/collision/09009.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09032.jpg,test/collision/09032.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09033.jpg,test/collision/09033.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09034.jpg,test/collision/09034.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09036.jpg,test/collision/09036.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09039.jpg,test/collision/09039.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09070.jpg,test/normal/09070.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09071.jpg,test/normal/09071.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09072.jpg,test/collision/09072.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09073.jpg,test/collision/09073.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09074.jpg,test/collision/09074.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09075.jpg,test/collision/09075.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09110.jpg,test/collision/09110.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09112.jpg,test/collision/09112.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09113.jpg,test/collision/09113.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09114.jpg,test/collision/09114.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09115.jpg,test/normal/09115.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09116.jpg,test/normal/09116.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09123.jpg,test/normal/09123.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09126.jpg,test/collision/09126.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09210.jpg,test/collision/09210.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09214.jpg,test/normal/09214.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09215.jpg,test/collision/09215.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09217.jpg,test/collision/09217.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09218.jpg,test/collision/09218.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09219.jpg,test/collision/09219.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09261.jpg,test/collision/09261.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09262.jpg,test/collision/09262.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09264.jpg,test/collision/09264.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09265.jpg,test/collision/09265.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09266.jpg,test/collision/09266.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09267.jpg,test/collision/09267.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09268.jpg,test/collision/09268.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09269.jpg,test/collision/09269.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09272.jpg,test/collision/09272.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09273.jpg,test/normal/09273.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09275.jpg,test/normal/09275.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09276.jpg,test/collision/09276.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09277.jpg,test/collision/09277.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09490.jpg,test/collision/09490.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09492.jpg,test/normal/09492.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09493.jpg,test/collision/09493.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09496.jpg,test/collision/09496.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09498.jpg,test/collision/09498.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09499.jpg,test/collision/09499.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09670.jpg,test/normal/09670.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09671.jpg,test/collision/09671.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09672.jpg,test/normal/09672.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09675.jpg,test/normal/09675.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09677.jpg,test/collision/09677.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09678.jpg,test/normal/09678.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09702.jpg,test/collision/09702.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09704.jpg,test/collision/09704.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09705.jpg,test/collision/09705.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09708.jpg,test/collision/09708.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09709.jpg,test/collision/09709.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09730.jpg,test/collision/09730.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09731.jpg,test/collision/09731.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09732.jpg,test/collision/09732.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09733.jpg,test/collision/09733.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09734.jpg,test/collision/09734.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09735.jpg,test/collision/09735.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09736.jpg,test/collision/09736.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09737.jpg,test/collision/09737.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09738.jpg,test/collision/09738.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09740.jpg,test/collision/09740.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09745.jpg,test/collision/09745.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09746.jpg,test/collision/09746.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09748.jpg,test/collision/09748.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09749.jpg,test/normal/09749.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09751.jpg,test/collision/09751.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09752.jpg,test/collision/09752.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh","BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Đêm, đèn ngược chiều chói; nguy cơ ở cạnh bên."
+09753.jpg,test/normal/09753.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09756.jpg,test/collision/09756.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09757.jpg,test/collision/09757.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09759.jpg,test/collision/09759.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09821.jpg,test/collision/09821.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09823.jpg,test/collision/09823.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09824.jpg,test/collision/09824.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09827.jpg,test/normal/09827.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09828.jpg,test/collision/09828.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09829.jpg,test/collision/09829.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09831.jpg,test/collision/09831.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09833.jpg,test/normal/09833.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09834.jpg,test/collision/09834.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09835.jpg,test/collision/09835.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09838.jpg,test/collision/09838.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09839.jpg,test/collision/09839.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09851.jpg,test/collision/09851.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09852.jpg,test/collision/09852.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09853.jpg,test/collision/09853.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09855.jpg,test/collision/09855.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm. Gần như tối hoàn toàn; nhãn sự kiện không thấy trong ảnh.
+09856.jpg,test/collision/09856.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09858.jpg,test/collision/09858.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09952.jpg,test/collision/09952.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09954.jpg,test/collision/09954.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09955.jpg,test/normal/09955.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09956.jpg,test/collision/09956.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.
+09957.jpg,test/normal/09957.jpg,test,normal,normal,keep,giữ nguyên - không thấy va chạm trong khung hình,Cảnh giao thông bình thường; không có dấu hiệu va chạm rõ.
+09959.jpg,test/collision/09959.jpg,test,collision,collision,keep,"giữ nguyên - nhãn sự kiện, không xác nhận được từ một ảnh",BDD100K gán nhãn theo sự kiện; một frame tĩnh thường không thể hiện rõ cú chạm.

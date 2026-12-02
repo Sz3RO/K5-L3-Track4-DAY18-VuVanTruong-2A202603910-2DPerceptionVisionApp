@@ -1,8 +1,8 @@
 # Cảnh báo va chạm từ ảnh dashcam
 
 > Số chính trong báo cáo đo **theo từng ảnh**, vì đó là cái app thật gặp. Cấu hình và ngưỡng
-> được chốt trên val (`docs/val-selection.txt`) trước lượt đo test cuối. Mục 6 ghi lại một sai
-> sót phương pháp tôi phát hiện khi rà bài và cách đã sửa.
+> được chọn bằng số val (`docs/val-selection.txt`). Tập test đã được đo ở các bản trước, nên không
+> còn hoàn toàn "chưa thấy"; mục 6 ghi rõ lịch sử đo, sai sót phương pháp và cách đã sửa.
 
 ## 1. Ý tưởng
 
@@ -18,7 +18,7 @@ Người dùng là người theo dõi video dashcam hoặc camera giao thông, c
 - Kiểm rò rỉ bằng `src/check_leakage.py`: chỉ 1 trên 573 ảnh test gần trùng với một ảnh train (`docs/leakage-check.txt`).
 - Kiểm bằng mắt giả định "ID liên tiếp là frame của cùng một video" (`docs/consecutive-ids.jpg`): giả định này **sai**. Ảnh ID liên tiếp phần lớn là cảnh khác nhau (ngày/đêm, đường khác), xem mục 6.
 
-**Soát nhãn:** khi rà các ảnh lỗi ở mục 4, tôi thấy nhãn "va chạm" của dataset thường là nhãn của cả sự kiện, nên có ảnh nhãn va chạm mà trong khung hình không thấy gì. Tôi đã rà soát lại nhãn test, đặc biệt các ảnh lỗi và các ảnh nghi ngờ; nhãn gốc của dataset được giữ nguyên khi không có bằng chứng rõ ràng để sửa. Một phần nhiễu do nhãn sự kiện vẫn còn và được nêu ở mục 7.
+**Soát nhãn:** khi rà các ảnh lỗi ở mục 4, tôi thấy nhãn "va chạm" của dataset thường là nhãn của cả sự kiện, nên có ảnh nhãn va chạm mà trong khung hình không thấy gì. Tôi đã rà **toàn bộ 573/573 ảnh test** bằng 20 contact sheet, kết quả từng ảnh nằm ở `docs/label-review.csv` và bản tóm tắt ở `docs/label-review.md`: giữ nguyên 573 nhãn, sửa 0 nhãn, ghi chú 22 ảnh nghi ngờ. Không dùng output model để sửa nhãn. Một phần nhiễu do nhãn sự kiện vẫn còn và được nêu ở mục 7.
 
 **Riêng tư:** ảnh gốc không được commit. Mọi ảnh đưa lên repo (ảnh lỗi, demo) được làm mờ biển số, người và nắp capo bằng `src/privacy.py`.
 
@@ -66,7 +66,7 @@ Dưới đây là bốn lỗi mô hình tự tin nhất (xa ngưỡng nhất), c
 
 `src/app.py` đọc webcam, file video hoặc một thư mục ảnh, tính xác suất va chạm cho từng frame. App chỉ bật **COLLISION!** khi xác suất vượt ngưỡng trong N = 3 frame liên tiếp, có cooldown 0.8 giây để cảnh báo không chớp theo từng frame. Mỗi lần cảnh báo được ghi mốc thời gian vào `docs/demo/events.csv` cùng ảnh chụp. Với video, app giữ 3 frame gần nhất làm đầu vào. Trước khi lưu, biển số, người và nắp capo được làm mờ.
 
-Demo: docs/demo/app-output.mp4. Demo dùng 40 ảnh test đầu tiên theo thứ tự ID (có cả hai lớp), mỗi ảnh giữ 4 frame để mô phỏng một clip ngắn. Góc phải hiện nhãn thật, chữ màu cam khi app sai. Kết quả trên 40 ảnh này là TP = 11, FP = 10, FN = 2, TN = 17: app bắt gần hết va chạm nhưng vẫn báo giả nhiều, khớp với precision ở mục 4.
+Demo: docs/demo/app-output.mp4. Demo dùng 40 ảnh test đầu tiên theo thứ tự ID (có cả hai lớp), mỗi ảnh giữ 4 frame để mô phỏng một clip ngắn; bộ đếm N frame và cooldown được đặt lại khi sang ảnh mới vì các ảnh là cảnh độc lập. Góc phải hiện nhãn thật, chữ màu cam khi app sai. Kết quả trên 40 ảnh này là TP = 12, FP = 11, FN = 1, TN = 16: app bắt gần hết va chạm nhưng vẫn báo giả nhiều, khớp với precision ở mục 4.
 
 ## 6. Thử nghiệm thêm (tuỳ chọn)
 
@@ -86,7 +86,11 @@ Cấu hình 3 được chọn vì có F1 val cao nhất trong số các cấu h�
 
 Con số đó vì vậy đo một bài toán dễ hơn thực tế (phân loại một nhóm 3 ảnh đã biết là cùng lớp), không phản ánh app. Thêm vào đó, cấu hình 3 được thiết kế sau khi đã thấy kết quả test của cấu hình 1 và 2 (đo theo từng ảnh: recall 0.791 và 0.897, ở `docs/versions/`), và lời văn bản trước còn ngụ ý chọn theo test.
 
-Bản này sửa như sau: chọn lại cấu hình **chỉ theo val**, đổi đơn vị đo về từng ảnh, rồi đo test cấu hình đã chọn **đúng một lượt**. Con số cũ được giữ lại để đối chiếu và tái tạo được bằng `src/evaluate_final.py --unit seq3`.
+Bản này sửa như sau: chọn lại cấu hình **chỉ theo val**, đổi đơn vị đo về từng ảnh, rồi đo cấu hình đã chọn trên test. Script đo được chạy lại vài lần để tạo ảnh lỗi và kiểm tái tạo, với cùng trọng số và ngưỡng, số không đổi. Con số cũ được giữ lại để đối chiếu và tái tạo được bằng `src/evaluate_final.py --unit seq3`.
+
+**Giới hạn còn lại của việc chọn cấu hình:**
+- Cả ba cấu hình đều đã được đo trên cùng tập test này ở các bản trước, kể cả cấu hình 3 theo bộ 3 ảnh. Kết quả test vì vậy có thể hơi lạc quan; muốn khẳng định chắc chắn cần một tập test mới.
+- Bản trước chọn ngưỡng của cấu hình 2 và 3 với tiêu chí recall val ≥ 0.90. Khi đo lại theo từng ảnh, tôi dùng 0.85 cho khớp mục tiêu ở mục 1. Thay đổi này diễn ra **sau** khi đã có các kết quả test cũ, và nó ảnh hưởng đến lựa chọn: nếu giữ 0.90, cấu hình 1 với ngưỡng 0.35 sẽ được chọn (bảng đối chiếu trong `docs/val-selection.txt`).
 
 ## 7. Hạn chế và bước tiếp
 
@@ -122,7 +126,7 @@ curl -L -o /tmp/kaggle/crash-or-not.zip \
 
 # 2. Tái tạo đúng số trong báo cáo từ weights đã commit
 .venv/bin/python src/select_on_val.py --recall-target 0.85   # chỉ dùng val
-.venv/bin/python src/evaluate_final.py                       # đo test một lượt
+.venv/bin/python src/evaluate_final.py                       # đo test với cấu hình đã chốt
 .venv/bin/python src/app.py --image-dir data/kaggle/splits/test --max-images 40 --save --no-show
 python verify.py
 ```
@@ -134,4 +138,5 @@ python verify.py
 **Vị trí các tệp:**
 - trọng số và cấu hình cuối: `models/collision.pt`, `models/config.json`;
 - các cấu hình thử nghiệm: `models/versions/`, `docs/versions/`;
-- log và số liệu: `docs/train-log.csv`, `docs/val-selection.txt`, `docs/test-metrics.txt`.
+- log và số liệu: `docs/train-log.csv`, `docs/val-selection.txt`, `docs/test-metrics.txt`;
+- rà nhãn: `docs/label-review.csv`, `docs/label-review.md`, contact sheet trong `docs/label-review/`.

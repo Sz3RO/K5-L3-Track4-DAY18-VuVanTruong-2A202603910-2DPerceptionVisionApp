@@ -8,7 +8,7 @@
 | `temporal.py`, `train_temporal.py` | Cấu hình 3: backbone chung, train trên bộ 3 ảnh cùng lớp (cấu hình cuối) |
 | `per_image.py` | Dự đoán theo từng ảnh cho mọi cấu hình; chọn ngưỡng |
 | `select_on_val.py` | So ba cấu hình trên val theo từng ảnh, chốt cấu hình và ngưỡng (không đọc test) |
-| `evaluate_final.py` | Đo test một lượt: metric, khoảng tin cậy, phân tích độ sáng, ảnh lỗi đã làm mờ |
+| `evaluate_final.py` | Đo test với cấu hình đã chốt: metric, khoảng tin cậy, phân tích độ sáng, ảnh lỗi đã làm mờ |
 | `privacy.py` | Làm mờ biển số, người, nắp capo trước khi lưu ảnh hoặc video |
 | `app.py` | Webcam/video/thư mục ảnh → xác suất → cảnh báo sau N frame, có cooldown |
 | `common.py` | Đường dẫn, config, logic cảnh báo và metric theo sự kiện |
