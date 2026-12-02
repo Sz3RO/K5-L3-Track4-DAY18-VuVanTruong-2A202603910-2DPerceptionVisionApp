@@ -7,3 +7,4 @@ numpy>=1.26
 pandas>=2.2
 pillow>=10.0
 openpyxl>=3.1             # đọc file annotation .xlsx trong prepare_data.py
+gradio>=5.0               # app web công khai (app.py ở gốc repo)
