@@ -4,4 +4,5 @@
 - splits/test/normal/01725.jpg ↔ splits/train/normal/01874.jpg (khoảng cách 20)
 
 Ảnh ID liên tiếp: docs/consecutive-ids.jpg. Phần lớn là cảnh khác nhau
-(ngày/đêm, đường khác), nên ID liên tiếp không phải frame của cùng một video.
+(ngày/đêm, đường khác). Một số ảnh như 07126–07128 có thể cùng một chuyến xe;
+dhash chỉ bắt ảnh gần trùng, không bắt được rò rỉ kiểu này giữa hai khối kề nhau.

@@ -65,13 +65,12 @@ def main() -> int:
         "Không có hiện tượng nhân bản hàng loạt. Các cặp gần trùng phần lớn nằm trong cùng một "
         "split; chỉ một cặp train/test được ghi nhận (`01725` ↔ `01874`, d=20), tương đương "
         "0,17% ảnh test và đã nêu trong `docs/leakage-check.txt`. Các ảnh ID liên tiếp như "
-        "07126/07127/07128 có md5 khác nhau, là những frame liên tiếp của cùng một cảnh nên "
-        "nhìn giống nhau — không phải lỗi copy dữ liệu.",
+        "07126/07127/07128 có md5 khác nhau: cùng trời tuyết và nắp capo trắng nên có thể cùng một "
+        "chuyến xe, nhưng là ba địa điểm khác nhau. dhash không phát hiện được kiểu liên quan này.",
         "",
-        "Lưu ý: nhãn `collision` của BDD100K là nhãn mức sự kiện, nên nhiều ảnh mang nhãn này "
-        "là frame trước/thời điểm va chạm và trông như cảnh giao thông bình thường. Đây là "
-        "đặc tính của dataset gốc, không phải lỗi map nhãn: kiểm tra 573/573 ảnh test khớp "
-        "100% với cột `collision` (y/n) trong file annotation gốc.",
+        "Khi soạn bài, nhãn 573/573 ảnh test đã được đối chiếu khớp với cột `collision` (y/n) trong "
+        "file annotation gốc. Điều này chỉ cho thấy không gán nhầm khi xử lý, không chứng minh "
+        "nhãn gốc đúng với nội dung ảnh.",
     ]
     (DOCS / "duplicate-check.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines[:6]))

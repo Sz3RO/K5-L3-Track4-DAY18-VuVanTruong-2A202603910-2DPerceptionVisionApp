@@ -12,7 +12,7 @@
 | Tệp chứa | Chỉ dùng thư mục `Compressed` theo hướng dẫn của tác giả |
 
 Không dùng dataset này nguyên vẹn làm của mình. Phần **tải về** là toàn bộ ảnh gốc ở link trên;
-phần **tự làm** là lọc/cân bằng, rà nhãn, nhóm theo nguồn và chia train/val/test, cuối cùng
+phần **tự làm** là lọc/cân bằng, đối chiếu nhãn với file gốc, nhóm theo nguồn và chia train/val/test, cuối cùng
 fine-tune model trên tập đã lọc. Điều này được ghi lại trong `REPORT.md` mục 2.
 
 ## Cách tải (không cần nhúng token vào repo)
@@ -30,7 +30,7 @@ File zip và ảnh giải nén đặt **ngoài Git** (`data/kaggle/` đã đư�
 ## Phần tự làm / thay đổi
 
 1. **Lọc và cân bằng**: lấy tối đa 2000 ảnh mỗi lớp (`--max-per-class`), bỏ ảnh trùng tên.
-2. **Rà nhãn**: đối chiếu quy ước `y`/`n` trên tên/file annotation đi kèm; gộp thành
+2. **Đối chiếu nhãn với file gốc** (không phải rà từng ảnh): đối chiếu quy ước `y`/`n` trên tên/file annotation đi kèm; gộp thành
    `collision` và `normal`. Nhãn test không tự động lấy từ output model.
 3. **Chia theo nguồn**: file chỉ có tên ảnh dạng `00001.jpg`, không có video ID. Tôi gom
    các ảnh có ID liên tiếp thành khối mười ảnh và đưa cả khối vào cùng một split theo tỉ lệ

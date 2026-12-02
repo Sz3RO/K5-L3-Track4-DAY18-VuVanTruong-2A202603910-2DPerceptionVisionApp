@@ -16,6 +16,7 @@ import numpy as np
 from PIL import Image
 
 from common import DOCS, KAGGLE
+from privacy import anonymize
 
 
 def dhash(path) -> np.ndarray:
@@ -46,8 +47,7 @@ def main() -> int:
         ims = []
         for i in ids:
             r = by_id[i]
-            im = cv2.resize(cv2.imread(str(KAGGLE / r["path"])), (320, 180))
-            im[100:, :] = cv2.GaussianBlur(im[100:, :], (0, 0), 6)  # che biển số
+            im = cv2.resize(anonymize(cv2.imread(str(KAGGLE / r["path"]))), (320, 180))
             cv2.putText(im, f"{i:05d} {r['label'][:4]} {r['split']}", (5, 22),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 255), 2)
             ims.append(im)
@@ -55,7 +55,8 @@ def main() -> int:
         strips.append(np.hstack(ims))
     cv2.imwrite(str(DOCS / "consecutive-ids.jpg"), np.vstack(strips))
     lines += ["", "Ảnh ID liên tiếp: docs/consecutive-ids.jpg. Phần lớn là cảnh khác nhau",
-              "(ngày/đêm, đường khác), nên ID liên tiếp không phải frame của cùng một video."]
+              "(ngày/đêm, đường khác). Một số ảnh như 07126–07128 có thể cùng một chuyến xe;",
+              "dhash chỉ bắt ảnh gần trùng, không bắt được rò rỉ kiểu này giữa hai khối kề nhau."]
     (DOCS / "leakage-check.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     return 0

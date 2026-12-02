@@ -1,40 +1,24 @@
-# Deploy demo công khai lên Hugging Face Spaces
+# Deploy app lên Hugging Face Spaces
 
-Repo đã có sẵn `app.py` ở gốc — đây là entrypoint của Space. Không cần sửa code.
+App web là `app.py` ở gốc repo. Hướng dẫn này chưa được chạy thử trên Spaces; app mới được kiểm ở máy.
 
-## Chuẩn bị
+1. Tạo Space tại https://huggingface.co/new-space: SDK **Gradio**, template **Blank**, **Public**, CPU. Space tự tạo `README.md` chứa cấu hình, hãy giữ nguyên file đó.
+2. Đăng nhập ở máy. Token cần quyền ghi và không được đưa vào repo.
 
-- Tài khoản Hugging Face: https://huggingface.co/join
-- Tạo **Space mới**: https://huggingface.co/new-space
-  - SDK: **Gradio**
-  - Visibility: **Public**
-  - Hardware: CPU basic là đủ (model MobileNetV3 nhẹ).
+   ```bash
+   .venv/bin/hf auth login
+   ```
 
-## Cách deploy từ repo GitHub này
+3. Từ gốc repo, tải lên các file app cần. Thay `TAI_KHOAN/TEN_SPACE`.
 
-1. Trong Space vừa tạo, mở **Files → Add file → Import from GitHub**.
-2. Dán URL repo:
-   `https://github.com/Sz3RO/K5-L3-Track4-DAY18-VuVanTruong-2A202603910-2DPerceptionVisionApp`
-3. Chọn branch `main`, tick "Import whole repository".
-4. Đợi build. `requirements.txt` đã có `gradio`, `torch`, `ultralytics`, v.v.
-5. Space sẽ chạy `app.py`. Mở tab **App** để thử ảnh/video.
+   ```bash
+   .venv/bin/hf upload TAI_KHOAN/TEN_SPACE . . --repo-type space \
+     --include "app.py" --include "requirements.txt" --include "src/*.py" \
+     --include "models/collision.pt" --include "models/config.json" \
+     --include "docs/demo/alert_01.jpg" --include "docs/demo/alert_05.jpg"
+   ```
 
-## Lưu ý
+4. Đợi build xong, mở Space ở cửa sổ ẩn danh, thử một ảnh và một video ngắn.
+5. Chỉ khi Space chạy được, thêm vào mục 5 của `REPORT.md`: `Demo online: https://huggingface.co/spaces/TAI_KHOAN/TEN_SPACE`.
 
-- Trọng số `models/collision.pt` (~3.7 MB) đã được commit, không cần tải thêm.
-- `yolo11n.pt` dùng để làm mờ biển số sẽ tự tải lần đầu (~5 MB). Nếu Space chặn tải,
-  có thể commit thêm file `yolo11n.pt` vào gốc repo (file này hiện nằm trong `.gitignore`,
-  cần bỏ dòng `/yolo11n.pt` khi muốn đính kèm).
-- Không được đưa token Hugging Face vào repo. Dùng nút **Settings → Tokens** hoặc lệnh
-  `hf auth login` trên máy của bạn.
-- Ảnh mẫu trong tab "Ảnh" lấy từ `docs/demo/`, đã làm mờ biển số.
-
-## Sau khi deploy
-
-Thêm link Space vào mục 5 của `REPORT.md`, ví dụ:
-
-```
-Demo online: https://huggingface.co/spaces/<tai-khoan>/<ten-space>
-```
-
-Rồi commit/push lại repo.
+`yolo11n.pt` (dùng để làm mờ) tự tải ở lần chạy đầu. Video dài có thể chậm trên CPU vì mỗi frame đều được làm mờ.

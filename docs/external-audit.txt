@@ -1,0 +1,21 @@
+# Đánh giá ngoài trên dữ liệu chưa từng thấy
+
+Model, trọng số và ngưỡng được giữ nguyên từ bản nộp; không train lại, không chọn ngưỡng.
+Ngưỡng lấy từ `models/config.json`: 0.25 (đã chốt trên val của tập Kaggle ban đầu).
+
+| Tập | Nguồn | License | Số ảnh | Vai trò |
+|---|---|---|---:|---|
+| Dương | Kaggle `nearcliff/ccd-short` | MIT | 1500 | crash frame, model chưa từng thấy |
+| Âm | Ảnh `n` trong Kaggle BDD100K không nằm trong labels.csv | Apache 2.0 | 600 | normal frame, model chưa từng thấy |
+
+- Recall trên tập dương ngoài: **0.419** (629/1500)
+- False-positive rate trên tập âm ngoài: **0.368** (221/600)
+- Nếu gộp hai tập: precision = 0.740, TP/FP/FN/TN = 629/221/871/379
+
+## Giới hạn
+
+- Hai nguồn ảnh khác dataset huấn luyện, nên đây là phép kiểm tra chuyển miền, không phải thay thế con số test trong REPORT.
+- `ccd-short` gồm các frame trước sự kiện va chạm, giống bản chất nhãn sự kiện của BDD100K; vẫn có nhiễu nhãn tương tự.
+- Không dùng kết quả này để chỉnh model hay ngưỡng; chỉ báo cáo một lượt.
+
+Lệnh tái tạo: `.venv/bin/python src/external_audit.py`

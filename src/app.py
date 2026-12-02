@@ -23,7 +23,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-from common import DEMO, ensure_dirs, load_config, write_csv
+from common import DEMO, ensure_dirs, load_config, to_h264, write_csv
 from per_image import load_model, to_tensor
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,21 +80,6 @@ def video_stream(args):
             cap.release()
 
     return gen(), fps
-
-
-def to_h264(path: Path) -> None:
-    """OpenCV ghi codec mp4v mà trình duyệt/GitHub không phát được; chuyển sang H.264."""
-    import shutil
-    import subprocess
-    if not shutil.which("ffmpeg"):
-        print("Không có ffmpeg: video giữ codec mp4v, có thể không xem được trên trình duyệt.")
-        return
-    tmp = path.with_suffix(".h264.mp4")
-    res = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-c:v", "libx264",
-                          "-pix_fmt", "yuv420p", "-crf", "23", "-movflags", "+faststart",
-                          str(tmp)])
-    if res.returncode == 0:
-        tmp.replace(path)
 
 
 def main() -> int:

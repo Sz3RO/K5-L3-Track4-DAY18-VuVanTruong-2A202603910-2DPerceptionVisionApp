@@ -14,7 +14,7 @@ Danh sách lỗi: `docs/error-candidates.csv`.
 
 | Ảnh | Loại | Nguồn | p | Độ sáng TB | Nguyên nhân (xem ảnh) |
 |---|---|---|---:|---:|---|
-| `error-images/fn_01.jpg` | Sót | test/collision/09855.jpg | 0.000 | 11 | Cao tốc ban đêm gần như tối hoàn toàn. Không thấy va chạm trong khung hình, nhiều khả năng là nhãn sự kiện của cả clip. Đây là nhiễu nhãn cộng với thiếu sáng. |
+| `error-images/fn_01.jpg` | Sót | test/collision/09855.jpg | 0.000 | 11 | Cao tốc ban đêm gần như tối hoàn toàn. Không thấy va chạm trong khung hình, nên có thể nhãn không mô tả riêng khung hình này (giả thuyết), cộng với thiếu sáng. |
 | `error-images/fn_02.jpg` | Sót | test/collision/09752.jpg | 0.000 | 38 | Phố đêm, đèn pha ngược chiều gây chói, một xe áp sát bên phải. Nguy cơ nằm ở cạnh bên và trong vùng tối. |
 | `error-images/fp_01.jpg` | Báo giả | test/normal/06656.jpg | 0.999 | 41 | Phố đêm đông xe đứng sát nhau bật đèn phanh, có tuyết. Mô hình nhầm cảnh dày đặc với va chạm. |
 | `error-images/fp_02.jpg` | Báo giả | test/normal/01467.jpg | 0.998 | 124 | Ban ngày, bám sát một SUV bật đèn phanh. Mô hình dùng lối tắt "xe gần + đèn phanh". |
@@ -23,4 +23,4 @@ Danh sách lỗi: `docs/error-candidates.csv`.
 
 - **Ban đêm:** ảnh tối (độ sáng TB < 70, 249 ảnh) có recall 0.784, ảnh sáng là 0.886. Ba trên bốn lỗi ở trên là cảnh đêm.
 - **Lối tắt "xe phía trước rất gần":** gây báo giả khi kẹt xe hoặc bám đuôi.
-- **Nhãn sự kiện:** có ảnh nhãn va chạm nhưng không thấy dấu hiệu trong khung hình. Nhãn test đã được rà soát lại; một phần nhiễu do bản chất nhãn sự kiện vẫn còn.
+- **Nhãn khó xác nhận:** có ảnh nhãn va chạm nhưng không thấy dấu hiệu trong khung hình. Nhãn test chưa được rà từng ảnh (mục 2 của REPORT).

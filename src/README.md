@@ -11,6 +11,9 @@
 | `evaluate_final.py` | Đo test với cấu hình đã chốt: metric, khoảng tin cậy, phân tích độ sáng, ảnh lỗi đã làm mờ |
 | `privacy.py` | Làm mờ biển số, người, nắp capo trước khi lưu ảnh hoặc video |
 | `app.py` | Webcam/video/thư mục ảnh → xác suất → cảnh báo sau N frame, có cooldown |
+| `check_duplicates.py` | Kiểm ảnh trùng hẳn và gần trùng trong toàn bộ tập đã lọc |
+| `review_labels.py` | Tạo contact sheet có in nhãn để xem lướt tập test |
+| `blind_review.py` | Rà giấu nhãn một mẫu test ngẫu nhiên, lưu từng câu trả lời |
 | `common.py` | Đường dẫn, config, logic cảnh báo và metric theo sự kiện |
 
 ## Kết quả cuối (đo theo từng ảnh)

@@ -16,11 +16,17 @@ Người dùng là người theo dõi video dashcam hoặc camera giao thông, c
 - Lọc và cân bằng tối đa 2.000 ảnh mỗi lớp, còn **3.993 ảnh** (`src/prepare_data.py`, manifest ở `data/kaggle/labels.csv`).
 - Chia theo khối 10 ID liên tiếp, tỉ lệ 70/15/15: train 2.808 ảnh (1.403 va chạm / 1.405 không), val 612 (298/314), test 573 (292/281).
 - Kiểm rò rỉ bằng `src/check_leakage.py`: chỉ 1 trên 573 ảnh test gần trùng với một ảnh train (`docs/leakage-check.txt`). Kiểm trùng hẳn và gần trùng bằng `src/check_duplicates.py`: 1 nhóm trùng md5 trong train, 5 cặp gần trùng, chỉ 1 cặp khác split (`docs/duplicate-check.txt`).
-- Kiểm bằng mắt giả định "ID liên tiếp là frame của cùng một video" (`docs/consecutive-ids.jpg`): giả định này **sai**. Ảnh ID liên tiếp phần lớn là cảnh khác nhau (ngày/đêm, đường khác), xem mục 6.
+- Kiểm bằng mắt giả định "ID liên tiếp là frame của cùng một video" (`docs/consecutive-ids.jpg`): giả định này **không đúng nói chung**. Ảnh ID liên tiếp phần lớn là cảnh khác nhau (ngày/đêm, đường khác), xem mục 6. Một số ảnh như 07126–07128 có thể cùng một chuyến xe; Kaggle ghi ảnh được tách từ video "within 5-second intervals". Vì không có video ID, vẫn có thể còn rò rỉ theo video mà phép so ảnh gần trùng không bắt được.
 
-**Soát nhãn:** khi rà các ảnh lỗi ở mục 4, tôi thấy nhãn "va chạm" của dataset thường là nhãn của cả sự kiện, nên có ảnh nhãn va chạm mà trong khung hình không thấy gì. Tôi đã rà **toàn bộ 573/573 ảnh test** bằng 20 contact sheet, kết quả từng ảnh nằm ở `docs/label-review.csv` và bản tóm tắt ở `docs/label-review.md`: giữ nguyên 573 nhãn, sửa 0 nhãn, ghi chú 22 ảnh nghi ngờ. Không dùng output model để sửa nhãn. Một phần nhiễu do nhãn sự kiện vẫn còn và được nêu ở mục 7.
+**Soát nhãn:**
+- Nhãn 573/573 ảnh test khớp với cột `collision` trong file annotation gốc, tức là không gán nhầm khi xử lý. Điều này không chứng minh nhãn gốc đúng với nội dung ảnh.
+- Tôi mới **xem lướt** tập test qua 20 contact sheet có in nhãn (`docs/label-review/`), chưa rà từng ảnh test theo yêu cầu của RULES. Nhiều ảnh `collision` tôi không phân biệt được với cảnh giao thông bình thường. Không nhãn nào được sửa.
+- Trang Kaggle chỉ định nghĩa `y` là "Collision/Accident" và `n` là "No Collision/No Accident", không nói ai gán, gán theo ảnh hay theo video. Vì vậy "nhãn mô tả cả sự kiện" hay "nhãn mô tả nguy cơ" đều chỉ là giả thuyết.
+- Bảng rà nhãn ở commit `c6ae7a0` đã được rút vì kết luận do script tự điền và nhiều ghi chú sai so với ảnh.
+- **Rà giấu nhãn 100 ảnh test ngẫu nhiên** (`src/blind_review.py`, kết quả ở `docs/blind-review.md`): tôi chỉ thấy ảnh, không thấy nhãn gốc hay dự đoán của model. Câu trả lời khớp nhãn gốc 61/100. Trong 51 ảnh có nhãn gốc `collision`, tôi chỉ thấy va chạm ở 16 ảnh; trong 49 ảnh `normal`, tôi trả lời không va chạm ở 45 ảnh. Nghĩa là phần lớn nhãn `collision` không được xác nhận khi nhìn nhanh một ảnh tĩnh.
+- Đây là lượt rà nhanh, trung bình 1,4 giây mỗi ảnh và không có câu "không chắc" nào, nên chỉ là dấu hiệu ban đầu. Nó chưa đủ để kết luận nhãn gốc sai, và không được dùng để sửa nhãn hay chọn model.
 
-**Riêng tư:** ảnh gốc không được commit. Mọi ảnh đưa lên repo (ảnh lỗi, demo) được làm mờ biển số, người và nắp capo bằng `src/privacy.py`.
+**Riêng tư:** ảnh gốc không được commit. Mọi ảnh đưa lên repo (ảnh lỗi, demo) đi qua `src/privacy.py`: YOLO11n tìm xe và người rồi làm mờ phần dưới xe, người và nắp capo. Xe hoặc người mà YOLO bỏ sót sẽ không được làm mờ.
 
 ## 3. Model và train
 
@@ -48,7 +54,7 @@ Kết quả test: Accuracy = 0.726
 
 Dưới đây là bốn lỗi mô hình tự tin nhất (xa ngưỡng nhất), chọn tự động trong `src/evaluate_final.py`. Danh sách ở `docs/error-candidates.csv`, phân tích đầy đủ ở `docs/error-analysis.md`.
 
-1. **Sót, ảnh `09855`, p = 0.00.** Cao tốc ban đêm, gần như tối hoàn toàn, chỉ thấy vài đèn hậu ở xa. Trong khung hình không có dấu hiệu va chạm nào nhìn thấy được, nhiều khả năng nhãn là của cả sự kiện. Kết hợp với thiếu sáng, mô hình không có tín hiệu để bắt.
+1. **Sót, ảnh `09855`, p = 0.00.** Cao tốc ban đêm, gần như tối hoàn toàn, chỉ thấy vài đèn hậu ở xa. Trong khung hình không có dấu hiệu va chạm nào nhìn thấy được, nên có thể nhãn không mô tả riêng khung hình này (giả thuyết). Kết hợp với thiếu sáng, mô hình không có tín hiệu để bắt.
    ![Sót va chạm: cao tốc ban đêm](docs/error-images/fn_01.jpg)
 2. **Sót, ảnh `09752`, p = 0.00.** Phố ban đêm, đèn pha ngược chiều gây chói, một xe áp sát bên phải. Nguy cơ nằm ở phía bên, trong vùng tối, trong khi mô hình chủ yếu dựa vào xe phía trước.
    ![Sót va chạm: phố đêm, chói đèn](docs/error-images/fn_02.jpg)
@@ -59,7 +65,7 @@ Dưới đây là bốn lỗi mô hình tự tin nhất (xa ngưỡng nhất), c
 
 **Giới hạn của phép đo:**
 - Test chỉ gồm ảnh BDD100K, phần lớn ở New York, chưa có dữ liệu của miền khác.
-- Nhãn va chạm là nhãn sự kiện nên vẫn có nhiễu dù đã rà soát lại tập test.
+- Nhãn test lấy từ dataset và chưa được rà từng ảnh. Nhiều ảnh `collision` không có va chạm nhìn thấy được, nên số đo phản ánh mức khớp với nhãn Kaggle, chưa chắc là khả năng nhận ra va chạm thật.
 - Mỗi ảnh là một cảnh độc lập, nên số này đo bộ phân loại từng frame, chưa đo logic N frame trên video thật.
 
 ## 5. App
@@ -67,6 +73,8 @@ Dưới đây là bốn lỗi mô hình tự tin nhất (xa ngưỡng nhất), c
 `src/app.py` đọc webcam, file video hoặc một thư mục ảnh, tính xác suất va chạm cho từng frame. App chỉ bật **COLLISION!** khi xác suất vượt ngưỡng trong N = 3 frame liên tiếp, có cooldown 0.8 giây để cảnh báo không chớp theo từng frame. Mỗi lần cảnh báo được ghi mốc thời gian vào `docs/demo/events.csv` cùng ảnh chụp. Với video, app giữ 3 frame gần nhất làm đầu vào. Trước khi lưu, biển số, người và nắp capo được làm mờ.
 
 Demo: docs/demo/app-output.mp4. Demo dùng 40 ảnh test đầu tiên theo thứ tự ID (có cả hai lớp), mỗi ảnh giữ 4 frame để mô phỏng một clip ngắn; bộ đếm N frame và cooldown được đặt lại khi sang ảnh mới vì các ảnh là cảnh độc lập. Góc phải hiện nhãn thật, chữ màu cam khi app sai. Kết quả trên 40 ảnh này là TP = 12, FP = 11, FN = 1, TN = 16: app bắt gần hết va chạm nhưng vẫn báo giả nhiều, khớp với precision ở mục 4.
+
+Ngoài ra có app web Gradio (`app.py` ở gốc repo, chạy `.venv/bin/python app.py`) cho tải ảnh hoặc video lên. App này mới chạy ở máy, chưa deploy công khai; cách deploy ở `DEPLOY_HF.md`.
 
 ## 6. Thử nghiệm thêm (tuỳ chọn)
 
@@ -79,6 +87,8 @@ Tôi so sánh ba cấu hình. Cả ba được so **theo từng ảnh trên val*
 | 3 · backbone chung, train trên bộ 3 ảnh | 0.25 | 0.856 | 0.706 | **0.774** |
 
 Cấu hình 3 được chọn vì có F1 val cao nhất trong số các cấu hình đạt recall mục tiêu. Tuy vậy, chênh lệch F1 chỉ 0.007–0.009, nhỏ hơn nhiều so với độ dao động của phép đo, nên có thể coi ba cấu hình **gần như ngang nhau**. Việc train trên bộ 3 ảnh không mang lại cải thiện rõ.
+
+Ngoài ra, tôi thử một **tập kiểm tra ngoài hoàn toàn chưa từng thấy**: 1.500 ảnh crash từ `nearcliff/ccd-short` (MIT) và 600 ảnh normal chưa từng được dùng trong `labels.csv` (Apache 2.0). Model, trọng số và ngưỡng giữ nguyên, không chỉnh gì sau khi thấy kết quả. Kết quả: recall 0.419, false-positive rate 0.368 (`docs/external-audit.txt`). Con số thấp này cho thấy mô hình **chuyển miền kém** giữa các bộ dashcam khác nhau; tôi ghi nhận như một giới hạn và không dùng nó để chọn lại cấu hình.
 
 **Sai sót đã phát hiện và sửa.** Bản trước báo test recall 0.886 / precision 0.795 cho cấu hình 3, đo trên 177 "chuỗi 3 frame" (`docs/versions/test-metrics-config3-seq3.txt`). Khi rà lại, tôi phát hiện hai điều:
 - ba ảnh ID liên tiếp phần lớn **không cùng một video**;
@@ -97,8 +107,9 @@ Bản này sửa như sau: chọn lại cấu hình **chỉ theo val**, đổi �
 **Hạn chế:**
 - App yếu nhất vào ban đêm (recall 0.784) và khi nguy cơ đến từ phía bên.
 - App hay báo giả khi bám sát xe đang phanh hoặc khi phố đông xe.
-- Nhãn là nhãn sự kiện gán cho từng ảnh nên có nhiễu.
+- Cách gán nhãn của dataset không được công bố, và nhiều nhãn không xác nhận được từ ảnh tĩnh.
 - Chưa có video thật để đo logic N frame và số báo giả mỗi phút.
+- Chuyển miền kém: trên tập ngoài `ccd-short` recall chỉ 0.419, FPR 0.368 (`docs/external-audit.txt`).
 
 **Nếu có thêm một tuần:**
 1. Tự quay hoặc tuyển 10–20 clip dashcam có mốc thời gian va chạm, dùng làm test khác miền theo sự kiện (`common.event_metrics` đã có sẵn).
@@ -129,6 +140,9 @@ curl -L -o /tmp/kaggle/crash-or-not.zip \
 .venv/bin/python src/evaluate_final.py                       # đo test với cấu hình đã chốt
 .venv/bin/python src/app.py --image-dir data/kaggle/splits/test --max-images 40 --save --no-show
 python verify.py
+
+# Tuỳ chọn: kiểm tra ngoài (cần giải nén ccd-short.zip vào /tmp/opencode/kaggle/ccd)
+.venv/bin/python src/external_audit.py
 ```
 
 **Train lại từ đầu (không bắt buộc):** chạy `.venv/bin/python src/train_temporal.py --epochs 6` cho cấu hình 3 (ghi đè `models/collision.pt` và `docs/train-log.csv`), hoặc `src/train.py` cho cấu hình 1 và 2 (ghi vào `models/versions/`). Sau đó chạy lại bước 2. Train lại trên GPU có thể cho số lệch nhẹ do tính không tất định của cuDNN.
@@ -139,4 +153,5 @@ python verify.py
 - trọng số và cấu hình cuối: `models/collision.pt`, `models/config.json`;
 - các cấu hình thử nghiệm: `models/versions/`, `docs/versions/`;
 - log và số liệu: `docs/train-log.csv`, `docs/val-selection.txt`, `docs/test-metrics.txt`;
-- rà nhãn: `docs/label-review.csv`, `docs/label-review.md`, contact sheet trong `docs/label-review/`.
+- xem lướt nhãn: contact sheet trong `docs/label-review/`; công cụ rà giấu nhãn: `src/blind_review.py`;
+- lịch sử phương pháp: `docs/methodology.md`.

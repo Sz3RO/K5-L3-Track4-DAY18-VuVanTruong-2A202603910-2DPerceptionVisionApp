@@ -3,6 +3,8 @@
 #   CPU:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 ultralytics==8.4.225      # chỉ dùng YOLO11n để làm mờ biển số/người (src/privacy.py)
 opencv-python>=4.10       # bản có GUI để app hiện cửa sổ webcam
+torch
+torchvision
 numpy>=1.26
 pandas>=2.2
 pillow>=10.0

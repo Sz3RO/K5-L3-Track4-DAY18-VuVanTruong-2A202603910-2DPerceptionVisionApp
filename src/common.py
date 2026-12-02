@@ -123,3 +123,18 @@ def save_config(cfg: dict, path: Path | None = None) -> None:
     path = Path(path) if path else MODELS / "config.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def to_h264(path: Path) -> None:
+    """OpenCV ghi codec mp4v mà trình duyệt/GitHub không phát được; chuyển sang H.264."""
+    import shutil
+    import subprocess
+    if not shutil.which("ffmpeg"):
+        print("Không có ffmpeg: video giữ codec mp4v, có thể không xem được trên trình duyệt.")
+        return
+    tmp = path.with_suffix(".h264.mp4")
+    res = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-c:v", "libx264",
+                          "-pix_fmt", "yuv420p", "-crf", "23", "-movflags", "+faststart",
+                          str(tmp)])
+    if res.returncode == 0:
+        tmp.replace(path)

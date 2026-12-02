@@ -1,6 +1,6 @@
 """Dataset và model cho cấu hình temporal: 3 frame liên tiếp trong cùng khối nguồn.
 
-Nhãn collision của BDD100K là sự kiện thời gian, nên một ảnh tĩnh thường không
+Giả thuyết ban đầu: va chạm diễn ra theo thời gian, nên một ảnh tĩnh thường không
 thể hiện rõ. Mạng dùng chung backbone MobileNetV3 cho 3 frame rồi lấy trung bình
 đặc trưng trước khi phân loại.
 """

@@ -1,7 +1,7 @@
-"""Tạo contact sheet để rà soát toàn bộ nhãn test bằng mắt.
+"""Tạo contact sheet để xem lướt tập test (có in nhãn, không phải rà giấu nhãn).
 
-Không dùng output của model để tạo/sửa nhãn. Mỗi ảnh được làm mờ phần dưới
-trước khi đưa vào contact sheet. Chạy:
+Không dùng output của model để tạo/sửa nhãn. Xe và người phát hiện được
+được làm mờ bằng src/privacy.py trước khi đưa vào contact sheet. Chạy:
 
     .venv/bin/python src/review_labels.py
 """
@@ -14,6 +14,7 @@ import cv2
 import numpy as np
 
 from common import DOCS, SPLITS
+from privacy import anonymize
 
 OUT = DOCS / "label-review"
 COLS, ROWS = 6, 5
@@ -39,9 +40,7 @@ def main() -> int:
             img = cv2.imread(str(path))
             if img is None:
                 continue
-            img = cv2.resize(img, (CELL_W, CELL_H - 20))
-            img[int(img.shape[0] * 0.62):, :, :] = cv2.GaussianBlur(
-                img[int(img.shape[0] * 0.62):, :, :], (0, 0), 8)
+            img = cv2.resize(anonymize(img), (CELL_W, CELL_H - 20))
             x0, y0 = c * CELL_W, r * CELL_H
             sheet[y0:y0 + img.shape[0], x0:x0 + CELL_W] = img
             text = f"{image_id:05d} {label[:4]}"

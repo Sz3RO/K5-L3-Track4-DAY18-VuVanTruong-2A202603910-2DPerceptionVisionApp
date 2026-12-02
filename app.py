@@ -9,6 +9,7 @@ Không dùng API secret trong code. Trọng số nằm ở models/collision.pt.
 from __future__ import annotations
 
 import sys
+import tempfile
 from collections import deque
 from pathlib import Path
 
@@ -21,8 +22,9 @@ import numpy as np
 import torch
 from PIL import Image
 
-from common import load_config
+from common import load_config, to_h264
 from per_image import load_model, to_tensor
+from privacy import anonymize
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 CFG = load_config(ROOT / "models/config.json")
@@ -42,19 +44,11 @@ def probability(rgb: np.ndarray) -> float:
         return float(torch.softmax(MODEL(x[None].to(DEVICE)), dim=1)[0, CIDX])
 
 
-def blur_plate_region(bgr: np.ndarray) -> np.ndarray:
-    """Làm mờ tối thiểu vùng dưới (biển số/nắp capo) trước khi hiển thị."""
-    out = bgr.copy()
-    lower = int(out.shape[0] * 0.75)
-    out[lower:, :, :] = cv2.GaussianBlur(out[lower:, :, :], (0, 0), 10)
-    return out
-
-
 def predict_image(rgb: np.ndarray):
     if rgb is None:
         return None, "Hãy tải ảnh lên.", ""
     p = probability(rgb)
-    view = cv2.cvtColor(blur_plate_region(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)),
+    view = cv2.cvtColor(anonymize(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)),
                         cv2.COLOR_BGR2RGB)
     verdict = "COLLISION - nguy cơ va chạm" if p >= THRESHOLD else "Bình thường"
     return view, f"xác suất = {p:.3f} (ngưỡng {THRESHOLD:.2f})", verdict
@@ -67,7 +61,7 @@ def predict_video(video_path: str):
     fps = cap.get(cv2.CAP_PROP_FPS) or 25.0
     w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) or 640
     h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)) or 360
-    out_path = str(Path(ROOT / "docs/demo/web_output.mp4"))
+    out_path = str(Path(tempfile.mkdtemp()) / "output.mp4")
     writer = cv2.VideoWriter(out_path, cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
 
     recent: deque[bool] = deque(maxlen=N_FRAMES)
@@ -87,7 +81,7 @@ def predict_video(video_path: str):
         if is_alert:
             alerts.append(t)
             last_alert = t
-        view = blur_plate_region(frame)
+        view = anonymize(frame)
         text = "COLLISION!" if is_alert else f"p={p:.2f}"
         cv2.putText(view, text, (12, 32), cv2.FONT_HERSHEY_SIMPLEX, 1.0,
                     (0, 0, 255) if is_alert else (255, 255, 0), 3)
@@ -95,6 +89,7 @@ def predict_video(video_path: str):
         idx += 1
     cap.release()
     writer.release()
+    to_h264(Path(out_path))
     summary = (f"Đã xử lý {idx} frame. Cảnh báo: {len(alerts)} lần "
                f"tại {[round(t, 1) for t in alerts[:10]]}" +
                (" ..." if len(alerts) > 10 else ""))
@@ -104,13 +99,13 @@ def predict_video(video_path: str):
 with gr.Blocks(title="Cảnh báo va chạm dashcam") as demo:
     gr.Markdown(
         "# Cảnh báo va chạm từ ảnh dashcam\n\n"
-        "Mô hình phân loại ảnh theo nhãn sự kiện của BDD100K (Kaggle, Apache 2.0). "
+        "Mô hình phân loại từng ảnh, train trên dataset Kaggle có nguồn ảnh BDD100K. "
         "Cảnh báo chỉ bật sau 3 frame liên tiếp vượt ngưỡng. "
         "Đây là bản demo; số liệu thật xem trong REPORT.md."
     )
     with gr.Tab("Ảnh"):
         image_in = gr.Image(type="numpy", label="Ảnh dashcam")
-        image_out = gr.Image(type="numpy", label="Ảnh sau khi làm mờ biển số")
+        image_out = gr.Image(type="numpy", label="Ảnh đã làm mờ xe và người phát hiện được")
         prob_out = gr.Textbox(label="Xác suất")
         verdict_out = gr.Textbox(label="Kết luận")
         gr.Button("Dự đoán").click(predict_image, [image_in],
@@ -125,4 +120,4 @@ with gr.Blocks(title="Cảnh báo va chạm dashcam") as demo:
 
 
 if __name__ == "__main__":
-    demo.launch(server_name="0.0.0.0", server_port=7860, share=False)
+    demo.launch()
