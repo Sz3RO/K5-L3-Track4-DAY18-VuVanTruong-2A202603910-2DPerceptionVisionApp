@@ -1,0 +1,12 @@
+# Python 3.12 (KHÔNG dùng python3 3.14 mặc định của máy).
+# Cài torch CUDA riêng trước:
+#   python3.12 -m venv .venv
+#   .venv/bin/python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+#   .venv/bin/python -m pip install -r requirements.txt
+ultralytics==8.4.225
+opencv-python-headless>=4.10
+numpy>=1.26
+pandas>=2.2
+matplotlib>=3.8
+pillow>=10.0
+lap>=0.5.12

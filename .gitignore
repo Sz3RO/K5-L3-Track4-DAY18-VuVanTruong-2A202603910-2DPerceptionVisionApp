@@ -6,3 +6,14 @@ runs/
 .env
 dataset/labels/*.cache
 /yolo26n.pt
+/yolo11n.pt
+
+# Dữ liệu và đặc trưng sinh ra trong máy, không commit
+/data/videos/*
+!/data/videos/.gitkeep
+/data/frames/*
+!/data/frames/.gitkeep
+/data/features.csv
+/data/manifest.csv
+/data/frames_index.csv
+/docs/errors/
