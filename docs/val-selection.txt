@@ -1,0 +1,11 @@
+# Chọn cấu hình trên val, đo theo từng ảnh (612 ảnh val)
+
+Tiêu chí: recall val >= 0.85 rồi tối đa F1. Không dùng test.
+
+| Cấu hình | Ngưỡng | Recall | Precision | F1 | Accuracy |
+|---|---:|---:|---:|---:|---:|
+| config1 · MobileNetV3 một ảnh (tối đa F1) | 0.35 | 0.903 | 0.667 | 0.767 | 0.734 |
+| config2 · MobileNetV3 một ảnh (ưu recall) | 0.40 | 0.869 | 0.683 | 0.765 | 0.740 |
+| config3 · backbone chung, train trên bộ 3 ảnh | 0.25 | 0.856 | 0.706 | 0.774 | 0.757 |
+
+Chọn: config3 · backbone chung, train trên bộ 3 ảnh với ngưỡng 0.25.

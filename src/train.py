@@ -2,11 +2,13 @@
 
 - train: học tham số trên tập train đã lọc;
 - val: chọn ngưỡng xác suất (KHÔNG đụng vào test);
-- test: đo một lần với --final, ghi docs/test-metrics.txt.
+- test: đo một lần với --final.
+
+Đây là script của cấu hình 1 và 2 (model một ảnh). Đầu ra mặc định ghi vào
+models/versions/ và docs/versions/ để không ghi đè cấu hình cuối.
 
 Chạy:
-    .venv/bin/python src/train.py                 # thử, chỉ đánh giá val
-    .venv/bin/python src/train.py --final         # chốt ngưỡng, đo test 1 lần
+    .venv/bin/python src/train.py --recall-target 0.90   # chỉ đánh giá val
 """
 from __future__ import annotations
 
@@ -28,8 +30,8 @@ IMAGENET_STD = [0.229, 0.224, 0.225]
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", default=str(SPLITS))
-    p.add_argument("--model-out", default=str(MODELS / "collision.pt"))
-    p.add_argument("--config-out", default=str(MODELS / "config.json"))
+    p.add_argument("--model-out", default=str(MODELS / "versions/collision-single.pt"))
+    p.add_argument("--config-out", default=str(MODELS / "versions/config-single.json"))
     p.add_argument("--epochs", type=int, default=8)
     p.add_argument("--batch", type=int, default=64)
     p.add_argument("--lr", type=float, default=1e-4)
@@ -141,7 +143,7 @@ def main() -> int:
                          "val_f1": f"{met['f1']:.4f}"})
         print(f"epoch {epoch}/{args.epochs} loss={total / max(seen, 1):.4f} "
               f"val_acc={met['accuracy']:.3f} val_f1={met['f1']:.3f}", flush=True)
-    write_csv(DOCS / "train-log.csv", log_rows,
+    write_csv(DOCS / "versions/train-log-single.csv", log_rows,
               ["epoch", "train_loss", "val_acc", "val_f1"])
 
     # Chọn ngưỡng CHỈ trên val.
@@ -190,8 +192,8 @@ def main() -> int:
         "- Nguồn: Kaggle mdfahimbinamin/... (Apache 2.0), ảnh gốc từ BDD100K.",
         "- Log train: docs/train-log.csv · Cấu hình: models/config.json",
     ]
-    (DOCS / "test-metrics.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    write_csv(DOCS / "test-predictions.csv",
+    (DOCS / "versions/test-metrics-single.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    write_csv(DOCS / "versions/test-predictions-single.csv",
               [{"path": str(Path(p).relative_to(root)), "label": int(y),
                 "prob": f"{float(pb):.6f}"}
                for (p, y), pb in zip(test_ds.samples, probs)],

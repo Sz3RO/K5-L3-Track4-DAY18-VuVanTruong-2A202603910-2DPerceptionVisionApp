@@ -1,0 +1,5 @@
+image,kind,source,prob,brightness
+docs/error-images/fn_01.jpg,FN,test/collision/09855.jpg,0.000,11.4
+docs/error-images/fn_02.jpg,FN,test/collision/09752.jpg,0.000,37.7
+docs/error-images/fp_01.jpg,FP,test/normal/06656.jpg,0.999,41.2
+docs/error-images/fp_02.jpg,FP,test/normal/01467.jpg,0.998,123.5

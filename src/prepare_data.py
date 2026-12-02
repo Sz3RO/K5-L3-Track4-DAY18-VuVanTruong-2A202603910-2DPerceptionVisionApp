@@ -5,12 +5,12 @@ License: Apache 2.0. Ảnh gốc: BDD100K (dashcam).
 
 Phần "của mình" (ghi rõ trong REPORT):
 - lọc và cân bằng số ảnh hai lớp;
-- nhóm ảnh theo video ID rồi chia train/val/test theo nguồn (không rò rỉ);
+- gom ảnh theo khối 10 ID liên tiếp rồi chia train/val/test theo khối;
 - rà lại nhãn bằng quy ước y/n và file annotation đi kèm;
 - fine-tune model trên tập đã lọc.
 
 Chạy:
-    .venv/bin/python src/prepare_data.py --zip /tmp/opencode/kaggle/crash-or-not.zip
+    .venv/bin/python src/prepare_data.py --zip /tmp/kaggle/crash-or-not.zip
 """
 from __future__ import annotations
 
@@ -93,8 +93,9 @@ def annotation_map(raw: Path) -> dict[str, str]:
 def source_of(path: Path, block: int = 10) -> str:
     """File không có video ID: gom các ảnh ID liên tiếp thành khối nguồn.
 
-    Ảnh gốc là frame cách nhau 5 giây từ cùng một video; gom khối 10 ảnh
-    giảm khả năng frame cùng video bị dàn sang cả train lẫn test.
+    Kiểm tra bằng mắt cho thấy ảnh ID liên tiếp phần lớn là cảnh khác nhau, nên
+    khối này chủ yếu là biện pháp phòng ngừa; rò rỉ còn lại được kiểm bằng
+    src/check_leakage.py (so ảnh gần trùng giữa test và train).
     """
     m = re.search(r"(\d{4,})", path.stem)
     if not m:
@@ -164,7 +165,7 @@ def main() -> int:
         rows.append({"source": group, "label": label, "split": split,
                      "path": str(dst.relative_to(KAGGLE))})
     write_csv(KAGGLE / "labels.csv", rows, ["source", "label", "split", "path"])
-    print("Chia theo nguồn (video ID):")
+    print("Chia theo khối ID:")
     for split in ("train", "val", "test"):
         print(f"  {split}: collision={counts[split]['collision']}, "
               f"normal={counts[split]['normal']}")

@@ -1,12 +1,13 @@
-# Kết quả đo test (cấu hình cuối: temporal 3 frame)
+# Kết quả đo test (cấu hình cuối, đo theo từng ảnh)
 
-Kết quả test: Recall = 0.886
-Kết quả test: Precision = 0.795
-Kết quả test: F1 = 0.838
-Kết quả test: Accuracy = 0.780
+Kết quả test: Recall = 0.842
+Kết quả test: Precision = 0.689
+Kết quả test: F1 = 0.758
+Kết quả test: Accuracy = 0.726
 
-- Số chuỗi 3 frame test: 177
-- Ngưỡng chọn trên val: 0.25
-- TP / FP / FN / TN: 101 / 26 / 13 / 37
-- Nguồn: Kaggle mdfahimbinamin/... (Apache 2.0), ảnh gốc BDD100K.
-- Log train: docs/train-log.csv · Cấu hình: models/config.json
+- Số ảnh test: 573 (collision=292, normal=281)
+- Mô hình: models/collision.pt (mobilenet_v3_small_temporal), ngưỡng chọn trên val: 0.25
+- TP / FP / FN / TN: 246 / 111 / 46 / 170
+- Khoảng tin cậy 95% (bootstrap 2000 lần theo ảnh): recall 0.801–0.883, precision 0.637–0.738, f1 0.718–0.794
+- Theo độ sáng: tối (độ sáng TB < 70): n=249, recall 0.784, precision 0.721; sáng: n=324, recall 0.886, precision 0.670
+- Chọn cấu hình: docs/val-selection.txt · Log train: docs/train-log.csv

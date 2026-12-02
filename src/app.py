@@ -1,11 +1,15 @@
-"""App realtime: ảnh/webcam → xác suất va chạm → cảnh báo sau N frame.
+"""App cảnh báo va chạm: webcam/video/thư mục ảnh → xác suất → cảnh báo sau N frame.
 
-Model là MobileNetV3 đã fine-tune trên dữ liệu Kaggle (models/collision.pt).
-YOLO không còn được dùng trong phiên bản này.
+- Webcam hoặc video: giữ 3 frame gần nhất làm đầu vào cho model 3 frame.
+- Thư mục ảnh (dataset): các ảnh là cảnh độc lập, nên mỗi ảnh được đưa vào model
+  riêng (lặp 3 lần, đúng cách đo ở REPORT) và được giữ `--hold` frame để mô phỏng
+  một đoạn clip ngắn; app hiện nhãn thật lấy từ tên thư mục để thấy đúng/sai.
+- Trước khi lưu demo, biển số, người và nắp capo được làm mờ (src/privacy.py).
 
 Chạy:
-    .venv/bin/python src/app.py --source 0 --save
-    .venv/bin/python src/app.py --image-dir data/kaggle/splits/test --save --no-show
+    .venv/bin/python src/app.py --source 0                 # webcam
+    .venv/bin/python src/app.py --source duong/dan/video.mp4 --save --no-show
+    .venv/bin/python src/app.py --image-dir data/kaggle/splits/test --max-images 40 --save --no-show
 """
 from __future__ import annotations
 
@@ -18,59 +22,52 @@ import cv2
 import numpy as np
 import torch
 from PIL import Image
-from torchvision import models, transforms
 
 from common import DEMO, ensure_dirs, load_config, write_csv
-from train import build_model
+from per_image import load_model, to_tensor
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--source", default="0", help="0 = webcam, hoặc đường dẫn video")
-    p.add_argument("--image-dir", default=None, help="Chạy demo bằng chuỗi ảnh trong thư mục này")
+    p.add_argument("--image-dir", default=None, help="Thư mục ảnh (có thể có collision/, normal/)")
+    p.add_argument("--max-images", type=int, default=0, help="Giới hạn số ảnh khi dùng --image-dir")
+    p.add_argument("--hold", type=int, default=4, help="Số frame giữ mỗi ảnh khi dùng --image-dir")
+    p.add_argument("--fps", type=float, default=5.0, help="FPS khi dùng --image-dir")
     p.add_argument("--model", default="models/collision.pt")
     p.add_argument("--config", default="models/config.json")
     p.add_argument("--no-show", action="store_true")
-    p.add_argument("--save", action="store_true")
+    p.add_argument("--save", action="store_true", help="Lưu docs/demo/app-output.mp4 (đã làm mờ)")
+    p.add_argument("--save-width", type=int, default=640)
     p.add_argument("--max-frames", type=int, default=0)
-    p.add_argument("--temporal", action="store_true", help="Dùng model 3-frame (cấu hình cuối)")
-    p.add_argument("--fps", type=float, default=5.0, help="FPS khi chạy từ image-dir")
     return p.parse_args()
 
 
-def make_transform(cfg: dict) -> transforms.Compose:
-    return transforms.Compose([
-        transforms.Resize((int(cfg["img_size"]), int(cfg["img_size"]))),
-        transforms.ToTensor(),
-        transforms.Normalize(cfg["mean"], cfg["std"]),
-    ])
+def image_stream(args):
+    """Sinh (frame BGR, tên ảnh, nhãn thật) theo thứ tự ID, xen kẽ hai lớp."""
+    folder = ROOT / args.image_dir
+    paths = [p for p in folder.rglob("*") if p.suffix.lower() in {".jpg", ".jpeg", ".png"}]
+    paths.sort(key=lambda p: (int(p.stem) if p.stem.isdigit() else 0, p.name))
+    if args.max_images:
+        paths = paths[:args.max_images]
+    for p in paths:
+        img = cv2.imread(str(p))
+        if img is None:
+            continue
+        gt = p.parent.name if p.parent.name in ("collision", "normal") else ""
+        for _ in range(args.hold):
+            yield img, p.name, gt
 
 
-def load_frames(args, root: Path):
-    """Trả về generator các ảnh BGR."""
-    if args.image_dir:
-        folder = root / args.image_dir
-        paths = sorted(p for p in folder.rglob("*") if p.suffix.lower() in {".jpg", ".jpeg", ".png"})
-        if not paths:
-            print(f"Không thấy ảnh trong {folder}")
-            return iter(()), args.fps, None
-        h = w = None
-        for p in paths:
-            img = cv2.imread(str(p))
-            if img is None:
-                continue
-            h, w = img.shape[:2]
-            break
-        return (cv2.imread(str(p)) for p in paths if cv2.imread(str(p)) is not None), args.fps, (w, h)
-
-    source = int(args.source) if args.source.isdigit() else str(root / args.source)
+def video_stream(args):
+    source = int(args.source) if args.source.isdigit() else str(ROOT / args.source)
     cap = cv2.VideoCapture(source)
     if not cap.isOpened():
         print(f"Không mở được nguồn: {args.source}")
-        return iter(()), 30.0, None
+        return None, 0.0
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
-    w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) or 640
-    h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)) or 480
 
     def gen():
         try:
@@ -78,105 +75,142 @@ def load_frames(args, root: Path):
                 ok, frame = cap.read()
                 if not ok:
                     break
-                yield frame
+                yield frame, "", ""
         finally:
             cap.release()
 
-    return gen(), fps, (w, h)
+    return gen(), fps
+
+
+def to_h264(path: Path) -> None:
+    """OpenCV ghi codec mp4v mà trình duyệt/GitHub không phát được; chuyển sang H.264."""
+    import shutil
+    import subprocess
+    if not shutil.which("ffmpeg"):
+        print("Không có ffmpeg: video giữ codec mp4v, có thể không xem được trên trình duyệt.")
+        return
+    tmp = path.with_suffix(".h264.mp4")
+    res = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-c:v", "libx264",
+                          "-pix_fmt", "yuv420p", "-crf", "23", "-movflags", "+faststart",
+                          str(tmp)])
+    if res.returncode == 0:
+        tmp.replace(path)
 
 
 def main() -> int:
     args = parse_args()
     ensure_dirs()
-    root = Path(__file__).resolve().parents[1]
-    cfg = load_config(root / args.config)
+    cfg = load_config(ROOT / args.config)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-    if args.temporal:
-        from temporal import build_temporal_model, stack_frames
-        model = build_temporal_model()
-        frame_buffer: deque[np.ndarray] = deque(maxlen=3)
-    else:
-        model = build_model(len(cfg["classes"]))
-        transform = make_transform(cfg)
-    model.load_state_dict(torch.load(root / args.model, map_location="cpu"))
-    model.to(device).eval()
-    collision_idx = int(cfg.get("collision_idx", cfg["classes"].index("collision")))
+    kind = cfg.get("model_kind", "temporal")
+    model = load_model(kind, ROOT / args.model, device)
+    cidx = int(cfg.get("collision_idx", 1))
+    size = int(cfg["img_size"])
     threshold = float(cfg["threshold"])
     n_frames = int(cfg["n_frames"])
     cooldown = float(cfg["cooldown_s"])
 
-    frames, fps, size = load_frames(args, root)
-    if size is None:
-        return 1
-    w, h = size
+    if args.image_dir:
+        frames, fps = image_stream(args), args.fps
+    else:
+        frames, fps = video_stream(args)
+        if frames is None:
+            return 1
 
-    writer = None
+    anonymize = None
     if args.save:
-        writer = cv2.VideoWriter(str(DEMO / "app-output.mp4"),
-                                 cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
-        print(f"Lưu demo: {DEMO / 'app-output.mp4'}")
+        from privacy import anonymize
 
+    buffer: deque[torch.Tensor] = deque(maxlen=3)
     recent: deque[bool] = deque(maxlen=n_frames)
+    writer = None
     last_alert = -1e9
-    alerts: list[float] = []
-    saved = 0
+    events: list[dict] = []
+    per_image: dict[str, tuple[str, float, bool]] = {}
+    anon_cache: dict[str, np.ndarray] = {}
     idx = 0
     t0 = time.time()
 
-    for frame in frames:
+    for frame, name, gt in frames:
         if args.max_frames and idx >= args.max_frames:
             break
         t = idx / fps
-        if args.temporal:
-            frame_buffer.append(frame)
-            if len(frame_buffer) < 3:
-                continue
-            x = stack_frames(list(frame_buffer), int(cfg["img_size"])).to(device)
+        x = to_tensor(Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)), size)
+        if kind == "temporal":
+            if args.image_dir:
+                inp = x.repeat(3, 1, 1)  # ảnh độc lập: đo riêng từng ảnh
+            else:
+                buffer.append(x)
+                while len(buffer) < 3:
+                    buffer.append(x)
+                inp = torch.cat(list(buffer), dim=0)
         else:
-            rgb = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-            x = transform(rgb).unsqueeze(0).to(device)
+            inp = x
         with torch.no_grad():
-            prob = float(torch.softmax(model(x), dim=1)[0, collision_idx])
+            prob = float(torch.softmax(model(inp[None].to(device)), 1)[0, cidx])
 
         recent.append(prob >= threshold)
-        is_alert = (len(recent) == n_frames and all(recent)
-                    and (t - last_alert) >= cooldown)
+        is_alert = len(recent) == n_frames and all(recent) and (t - last_alert) >= cooldown
         if is_alert:
-            alerts.append(t)
             last_alert = t
+            events.append({"t_sec": f"{t:.2f}", "image": name, "gt": gt, "prob": f"{prob:.3f}"})
+        if name:
+            seen = per_image.get(name, (gt, prob, False))
+            per_image[name] = (gt, prob, seen[2] or is_alert)
 
-        view = frame.copy()
+        if anonymize is not None:
+            if name and name in anon_cache:
+                view = anon_cache[name].copy()
+            else:
+                view = anonymize(frame)
+                if name:
+                    anon_cache = {name: view.copy()}
+        else:
+            view = frame.copy()
+        h, w = view.shape[:2]
+        flagged = per_image.get(name, ("", 0, False))[2] if name else is_alert
+        color = (0, 0, 255) if flagged else (0, 200, 0)
+        cv2.rectangle(view, (0, 0), (w, 56), (0, 0, 0), -1)
+        label = f"COLLISION!  p={prob:.2f}" if flagged else f"binh thuong  p={prob:.2f}"
+        cv2.putText(view, label, (16, 40), cv2.FONT_HERSHEY_SIMPLEX, 1.2, color, 3)
+        if gt:
+            ok = flagged == (gt == "collision")
+            cv2.putText(view, f"nhan that: {gt}", (w - 420, 40), cv2.FONT_HERSHEY_SIMPLEX,
+                        1.0, (255, 255, 255) if ok else (0, 165, 255), 2)
+        cv2.putText(view, f"t={t:.1f}s  {name}  nguong={threshold:.2f}  N={n_frames}",
+                    (16, h - 16), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2)
+
         if args.save:
-            # Làm mờ phần dưới khung hình để giảm nguy cơ lộ biển số khi chia sẻ demo.
-            lower = int(h * 0.7)
-            view[lower:, :, :] = cv2.GaussianBlur(view[lower:, :, :], (0, 0), 9)
-            if is_alert and saved < 20:
-                cv2.imwrite(str(DEMO / f"alert_{saved:02d}.jpg"), view)
-                saved += 1
-        color = (0, 0, 255) if is_alert else (255, 255, 0)
-        label = "COLLISION!" if is_alert else f"p={prob:.2f}"
-        cv2.putText(view, label, (16, 36), cv2.FONT_HERSHEY_SIMPLEX, 1.0, color, 3)
-        cv2.putText(view, f"frame {idx}  t={t:.1f}s", (16, h - 12),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
-        if writer is not None:
-            writer.write(view)
+            out = cv2.resize(view, (args.save_width, int(h * args.save_width / w)))
+            if writer is None:
+                writer = cv2.VideoWriter(str(DEMO / "app-output.mp4"),
+                                         cv2.VideoWriter_fourcc(*"mp4v"), fps,
+                                         (out.shape[1], out.shape[0]))
+            writer.write(out)
+            if is_alert and len(events) <= 8:
+                cv2.imwrite(str(DEMO / f"alert_{len(events) - 1:02d}.jpg"), out)
         if not args.no_show:
             cv2.imshow("Collision app", view)
             if cv2.waitKey(1) & 0xFF == ord("q"):
                 break
-        if idx % 50 == 0:
-            print(f"frame={idx} t={t:.1f}s p={prob:.3f} alerts={len(alerts)}", flush=True)
         idx += 1
 
     if writer is not None:
         writer.release()
-    cv2.destroyAllWindows()
-    if args.save:
-        write_csv(DEMO / "events.csv", [{"t_sec": f"{t:.3f}"} for t in alerts], ["t_sec"])
+        to_h264(DEMO / "app-output.mp4")
+        write_csv(DEMO / "events.csv", events, ["t_sec", "image", "gt", "prob"])
+        print(f"Đã lưu {DEMO / 'app-output.mp4'} và {DEMO / 'events.csv'}")
+    if not args.no_show:
+        cv2.destroyAllWindows()
     elapsed = max(time.time() - t0, 1e-6)
-    print(f"Xử lý {idx} ảnh/frame trong {elapsed:.1f}s (~{idx / elapsed:.1f} FPS)")
-    print(f"Cảnh báo: {len(alerts)} tại {[round(t, 2) for t in alerts]}")
+    print(f"Xử lý {idx} frame trong {elapsed:.1f}s (~{idx / elapsed:.1f} FPS), {len(events)} cảnh báo")
+    labeled = [v for v in per_image.values() if v[0]]
+    if labeled:
+        tp = sum(1 for g, _, a in labeled if g == "collision" and a)
+        fp = sum(1 for g, _, a in labeled if g == "normal" and a)
+        fn = sum(1 for g, _, a in labeled if g == "collision" and not a)
+        tn = sum(1 for g, _, a in labeled if g == "normal" and not a)
+        print(f"Theo ảnh trong demo: TP={tp} FP={fp} FN={fn} TN={tn}")
     return 0
 
 

@@ -1,13 +1,9 @@
-# Python 3.12 (KHÔNG dùng python3 3.14 mặc định của máy).
-# Cài torch CUDA riêng trước:
-#   python3.12 -m venv .venv
-#   .venv/bin/python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
-#   .venv/bin/python -m pip install -r requirements.txt
-ultralytics==8.4.225
-opencv-python-headless>=4.10
+# Python 3.10–3.12. Cài torch/torchvision riêng trước (xem REPORT mục 8):
+#   GPU:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+#   CPU:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+ultralytics==8.4.225      # chỉ dùng YOLO11n để làm mờ biển số/người (src/privacy.py)
+opencv-python>=4.10       # bản có GUI để app hiện cửa sổ webcam
 numpy>=1.26
 pandas>=2.2
-matplotlib>=3.8
 pillow>=10.0
-lap>=0.5.12
-openpyxl>=3.1
+openpyxl>=3.1             # đọc file annotation .xlsx trong prepare_data.py

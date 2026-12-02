@@ -1,0 +1,7 @@
+# Kiểm rò rỉ test ↔ train (dhash 256 bit, ngưỡng Hamming <= 40)
+
+Ảnh test: 573 · ảnh train: 2808 · cặp gần trùng: 1
+- splits/test/normal/01725.jpg ↔ splits/train/normal/01874.jpg (khoảng cách 20)
+
+Ảnh ID liên tiếp: docs/consecutive-ids.jpg. Phần lớn là cảnh khác nhau
+(ngày/đêm, đường khác), nên ID liên tiếp không phải frame của cùng một video.

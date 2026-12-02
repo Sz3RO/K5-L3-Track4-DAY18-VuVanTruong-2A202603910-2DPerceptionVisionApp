@@ -2,27 +2,22 @@
 
 | File | Vai trò |
 |---|---|
-| `prepare_data.py` | Tải/giải nén, lọc nhãn y/n, nhóm theo khối nguồn, chia train/val/test |
-| `train.py` | Cấu hình 1 & 2: MobileNetV3 một ảnh; chọn ngưỡng trên val, đo test với `--final` |
-| `temporal.py` | Dataset chuỗi 3 frame + model dùng chung backbone cho 3 frame |
-| `train_temporal.py` | **Cấu hình cuối**: huấn luyện temporal, chọn ngưỡng trên val, đo test |
-| `app.py` | Webcam/video/chuỗi ảnh → xác suất → cảnh báo sau N frame; dùng `--temporal` |
-| `evaluate.py`, `evaluate_temporal.py` | Đo lại, chép ảnh lỗi đã làm mờ, viết `docs/error-analysis.md` |
-| `common.py` | Đường dẫn, config, logic cảnh báo và metric |
+| `prepare_data.py` | Giải nén, lọc nhãn y/n, cân bằng lớp, chia train/val/test theo khối ID |
+| `check_leakage.py` | Kiểm ảnh gần trùng giữa test và train; ghép ảnh ID liên tiếp để kiểm giả định cùng video |
+| `train.py` | Cấu hình 1 và 2: MobileNetV3 một ảnh (ghi vào `models/versions/`) |
+| `temporal.py`, `train_temporal.py` | Cấu hình 3: backbone chung, train trên bộ 3 ảnh cùng lớp (cấu hình cuối) |
+| `per_image.py` | Dự đoán theo từng ảnh cho mọi cấu hình; chọn ngưỡng |
+| `select_on_val.py` | So ba cấu hình trên val theo từng ảnh, chốt cấu hình và ngưỡng (không đọc test) |
+| `evaluate_final.py` | Đo test một lượt: metric, khoảng tin cậy, phân tích độ sáng, ảnh lỗi đã làm mờ |
+| `privacy.py` | Làm mờ biển số, người, nắp capo trước khi lưu ảnh hoặc video |
+| `app.py` | Webcam/video/thư mục ảnh → xác suất → cảnh báo sau N frame, có cooldown |
+| `common.py` | Đường dẫn, config, logic cảnh báo và metric theo sự kiện |
 
-## Kết quả cuối
+## Kết quả cuối (đo theo từng ảnh)
 
-Cấu hình temporal 3 frame: test recall **0.886**, precision **0.795**, F1 **0.838**.
-Ba cấu hình đều chốt trên val, mỗi cấu hình đo test một lần — xem mục 6 của REPORT.
+Test recall **0.842**, precision **0.689**, F1 **0.758** trên 573 ảnh, ngưỡng 0.25 chốt trên val.
+Xem mục 4 và mục 6 của REPORT.
 
-## Chạy lại bản nộp
+## Chạy lại
 
-```bash
-.venv/bin/python src/prepare_data.py --zip /tmp/opencode/kaggle/crash-or-not.zip
-.venv/bin/python src/train_temporal.py --epochs 6 --recall-target 0.90 --final
-.venv/bin/python src/app.py --temporal --image-dir data/kaggle/splits/test --save --no-show
-.venv/bin/python src/evaluate_temporal.py
-python verify.py
-```
-
-Nguồn/license: [docs/kaggle_data.md](../docs/kaggle_data.md) — Kaggle Apache 2.0, gốc BDD100K. Ảnh gốc không commit.
+Xem mục 8 của `REPORT.md`.

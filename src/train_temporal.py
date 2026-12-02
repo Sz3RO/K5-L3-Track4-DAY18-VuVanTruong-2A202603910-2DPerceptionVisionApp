@@ -1,8 +1,12 @@
-"""Huấn luyện cấu hình temporal (3 frame liên tiếp), chọn ngưỡng trên val.
+"""Huấn luyện cấu hình 3: backbone MobileNetV3 dùng chung, train trên bộ 3 ảnh.
+
+Bộ 3 ảnh là 3 ảnh cùng lớp có ID gần nhau (phần lớn KHÔNG cùng video, xem REPORT).
+Script chỉ train và ghi weights/log; không đọc test. Sau đó chạy:
+    src/select_on_val.py   (so sánh theo từng ảnh trên val, chốt ngưỡng)
+    src/evaluate_final.py  (đo test một lượt)
 
 Chạy:
-    .venv/bin/python src/train_temporal.py --epochs 6 --recall-target 0.90
-    .venv/bin/python src/train_temporal.py --epochs 6 --recall-target 0.90 --final
+    .venv/bin/python src/train_temporal.py --epochs 6
 """
 from __future__ import annotations
 
@@ -24,15 +28,14 @@ from train import frame_metrics
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", default=str(SPLITS))
-    p.add_argument("--model-out", default=str(MODELS / "collision-temporal.pt"))
-    p.add_argument("--config-out", default=str(MODELS / "config-temporal.json"))
+    p.add_argument("--model-out", default=str(MODELS / "collision.pt"))
+    p.add_argument("--config-out", default=str(MODELS / "config.json"))
     p.add_argument("--epochs", type=int, default=6)
     p.add_argument("--batch", type=int, default=32)
     p.add_argument("--lr", type=float, default=1e-4)
     p.add_argument("--img-size", type=int, default=224)
     p.add_argument("--recall-target", type=float, default=0.90)
     p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--final", action="store_true")
     return p.parse_args()
 
 
@@ -89,7 +92,7 @@ def main() -> int:
                      "val_acc": f"{met['accuracy']:.4f}", "val_f1": f"{met['f1']:.4f}"})
         print(f"epoch {epoch}/{args.epochs} loss={total / max(seen, 1):.4f} "
               f"val_acc={met['accuracy']:.3f} val_f1={met['f1']:.3f}", flush=True)
-    write_csv(DOCS / "train-log-temporal.csv", logs,
+    write_csv(DOCS / "train-log.csv", logs,
               ["epoch", "train_loss", "val_acc", "val_f1"])
 
     val_probs = predict(model, val_loader, device)
@@ -112,33 +115,7 @@ def main() -> int:
     print(f"Đã lưu {args.model_out}; ngưỡng chọn trên val = {threshold:.2f}")
     print("Val metrics:", best[2])
 
-    if not args.final:
-        print("Chưa đo test. Chạy với --final khi hài lòng.")
-        return 0
-
-    test_ds = StackedFrames(root, "test", args.img_size)
-    test_loader = DataLoader(test_ds, batch_size=args.batch, shuffle=False, num_workers=2)
-    probs = predict(model, test_loader, device)
-    met = frame_metrics(probs, labels_of(test_loader), 1, threshold)
-    lines = [
-        "# Kết quả test — cấu hình temporal (đã chốt trên val)",
-        "",
-        f"Kết quả test: Recall = {met['recall']:.3f}",
-        f"Kết quả test: Precision = {met['precision']:.3f}",
-        f"Kết quả test: F1 = {met['f1']:.3f}",
-        f"Kết quả test: Accuracy = {met['accuracy']:.3f}",
-        "",
-        f"- Số chuỗi 3 frame test: {len(test_ds)}",
-        f"- Ngưỡng chọn trên val: {threshold:.2f} (recall mục tiêu {args.recall_target})",
-        f"- TP / FP / FN / TN: {met['tp']} / {met['fp']} / {met['fn']} / {met['tn']}",
-        "- Log train: docs/train-log-temporal.csv · Cấu hình: models/config-temporal.json",
-    ]
-    (DOCS / "test-metrics-temporal.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    write_csv(DOCS / "test-predictions-temporal.csv",
-              [{"seq": i, "label": int(y), "prob": f"{float(p):.6f}"}
-               for i, (y, p) in enumerate(zip(labels_of(test_loader), probs))],
-              ["seq", "label", "prob"])
-    print("\n".join(lines[:8]))
+    print("Tiếp theo: src/select_on_val.py rồi src/evaluate_final.py")
     return 0
 
 

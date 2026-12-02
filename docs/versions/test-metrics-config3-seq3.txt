@@ -1,0 +1,8 @@
+# Cấu hình 3 đo theo bộ 3 ảnh cùng lớp (số cũ, chỉ để đối chiếu)
+
+CẢNH BÁO: ba ảnh ID liên tiếp phần lớn KHÔNG cùng video và luôn cùng nhãn,
+nên con số này cao hơn hiệu năng thật của app trên từng frame.
+
+Recall = 0.886 · Precision = 0.795 · F1 = 0.838 · Accuracy = 0.780
+- Số bộ test (chồng lấn): 177 · ngưỡng 0.25
+- TP / FP / FN / TN: 101 / 26 / 13 / 37
