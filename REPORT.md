@@ -15,7 +15,7 @@ Người dùng là người theo dõi video dashcam hoặc camera giao thông, c
 **Phần tự làm:**
 - Lọc và cân bằng tối đa 2.000 ảnh mỗi lớp, còn **3.993 ảnh** (`src/prepare_data.py`, manifest ở `data/kaggle/labels.csv`).
 - Chia theo khối 10 ID liên tiếp, tỉ lệ 70/15/15: train 2.808 ảnh (1.403 va chạm / 1.405 không), val 612 (298/314), test 573 (292/281).
-- Kiểm rò rỉ bằng `src/check_leakage.py`: chỉ 1 trên 573 ảnh test gần trùng với một ảnh train (`docs/leakage-check.txt`).
+- Kiểm rò rỉ bằng `src/check_leakage.py`: chỉ 1 trên 573 ảnh test gần trùng với một ảnh train (`docs/leakage-check.txt`). Kiểm trùng hẳn và gần trùng bằng `src/check_duplicates.py`: 1 nhóm trùng md5 trong train, 5 cặp gần trùng, chỉ 1 cặp khác split (`docs/duplicate-check.txt`).
 - Kiểm bằng mắt giả định "ID liên tiếp là frame của cùng một video" (`docs/consecutive-ids.jpg`): giả định này **sai**. Ảnh ID liên tiếp phần lớn là cảnh khác nhau (ngày/đêm, đường khác), xem mục 6.
 
 **Soát nhãn:** khi rà các ảnh lỗi ở mục 4, tôi thấy nhãn "va chạm" của dataset thường là nhãn của cả sự kiện, nên có ảnh nhãn va chạm mà trong khung hình không thấy gì. Tôi đã rà **toàn bộ 573/573 ảnh test** bằng 20 contact sheet, kết quả từng ảnh nằm ở `docs/label-review.csv` và bản tóm tắt ở `docs/label-review.md`: giữ nguyên 573 nhãn, sửa 0 nhãn, ghi chú 22 ảnh nghi ngờ. Không dùng output model để sửa nhãn. Một phần nhiễu do nhãn sự kiện vẫn còn và được nêu ở mục 7.
