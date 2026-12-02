@@ -10,3 +10,4 @@ pandas>=2.2
 matplotlib>=3.8
 pillow>=10.0
 lap>=0.5.12
+openpyxl>=3.1

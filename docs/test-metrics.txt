@@ -1,0 +1,12 @@
+# Kết quả đo test (chốt mô hình, không chỉnh thêm)
+
+Kết quả test: Recall = 0.791
+Kết quả test: Precision = 0.713
+Kết quả test: F1 = 0.750
+Kết quả test: Accuracy = 0.731
+
+- Số ảnh test: 573
+- Ngưỡng chọn trên val: 0.45
+- TP / FP / FN / TN: 231 / 93 / 61 / 188
+- Nguồn dữ liệu: Kaggle mdfahimbinamin/... (Apache 2.0), gốc từ BDD100K.
+- Log train: docs/train-log.csv · Cấu hình: models/config.json

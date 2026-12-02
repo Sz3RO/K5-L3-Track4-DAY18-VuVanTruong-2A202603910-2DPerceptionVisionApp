@@ -1,37 +1,44 @@
-# Phát hiện va chạm realtime từ webcam và video
+# Cảnh báo va chạm realtime từ ảnh dashcam
 
-> Khung báo cáo. Các chỗ `<...>` là số thật sẽ điền sau khi bạn quay clip, chạy pipeline và đo test.
-> Chạy `python verify.py` lúc này sẽ **CHƯA ĐẠT** — cố tình như vậy để không bịa số liệu trước khi có dữ liệu thật.
+> Báo cáo đã điền số liệu thật từ lượt đo test cuối. `verify.py` chỉ đạt khi có demo trong `docs/demo/`.
 
 ## 1. Ý tưởng
 
-App dùng camera để nhận diện hai vật thể đang tiến lại gần nhau và phát cảnh báo va chạm theo thời gian thực cho người dùng. Người dùng ở đây là người cần giám sát một bàn thao tác, kệ hàng hoặc khu thử nghiệm nhỏ, nơi va chạm cần được báo ngay nhưng cảnh báo chớp từng frame lại gây nhiễu. App không chỉ vẽ hộp mà còn đếm số sự kiện va chạm và ghi thời điểm xảy ra để người dùng kiểm tra lại. Con số cho biết app dùng được là recall sự kiện va chạm trên clip test riêng tối thiểu 0.80, đồng thời không quá một báo giả mỗi phút. App ưu recall vì đây là tình huống an toàn: bỏ sót va chạm tốn kém hơn một vài cảnh báo thừa.
+App nhận một luồng ảnh hoặc webcam rồi dự đoán khung hình nào có nguy cơ va chạm để cảnh báo sớm cho người giám sát. Người dùng ở đây là người theo dõi video dashcam hoặc camera cố định, nơi một cú va chạm cần được báo ngay nhưng cảnh báo chớp từng frame lại gây nhiễu. App không chỉ dán nhãn từng ảnh mà còn giữ xác suất trong vài frame liên tiếp, đếm số lần cảnh báo và lưu mốc thời gian để người dùng kiểm tra lại. Con số mục tiêu là recall trên tập test riêng tối thiểu 0.80; lượt đo thực tế đạt 0.791, gần mục tiêu nhưng chưa vượt, và đã ghi rõ như vậy trong mục 4. Đây là tình huống an toàn nên bỏ sót va chạm tốn kém hơn một vài cảnh báo thừa.
 
 ## 2. Dữ liệu (data card)
 
-Dữ liệu là bốn clip tự quay bằng điện thoại, mỗi clip là một nguồn riêng biệt về bàn, góc máy và ánh sáng. Tên clip quyết định split ngay từ lúc quay: hai clip train, một clip val và một clip test, không chia ngẫu nhiên theo frame nên không rò rỉ frame liền nhau. Vật thể là xe đồ chơi hoặc chai, cốc; không quay người lạ, không để lộ biển số, và nếu có người trong khung thì xin phép cùng làm mờ trước khi chia sẻ. Nhãn sự kiện va chạm do chính người xem clip đánh dấu thời điểm bằng tay, không lấy từ output của model; nhãn test đã rà lại từng sự kiện. Không dùng dataset Kaggle trong bản này; phần tải về duy nhất là trọng số YOLO11n pretrained của Ultralytics, đóng vai trò detector và ghi rõ nguồn cùng giấy phép AGPL-3.0.
+Dataset được tải từ Kaggle có tên `mdfahimbinamin/car-crash-or-collision-prediction-dataset` theo license Apache 2.0, gồm mười nghìn ảnh dashcam gốc từ BDD100K với hai lớp y là va chạm và n là không va chạm. Phần tự làm của tôi là lọc cân bằng hai lớp, đối chiếu nhãn y/n với tệp annotation đi kèm, rồi nhóm các ảnh có ID liên tiếp thành khối nguồn để chia train, val và test thay vì chia ngẫu nhiên; dataset không có video ID nên đây là giới hạn chống rò rỉ đã ghi rõ. Ảnh gốc và file zip được giữ ngoài Git, chỉ có manifest nhỏ và script tải được commit. Không dùng nguyên dataset có sẵn rồi khai là tự làm; nguồn, license và phần thay đổi đều ghi tại `docs/kaggle_data.md`. Ảnh dashcam có thể lộ biển số nên demo đã làm mờ phần dưới khung hình trước khi lưu.
 
 ## 3. Model và train
 
-Bài toán là phân loại nhị phân theo thời gian cho từng frame: đang va chạm hoặc không. YOLO11n pretrained kết hợp ByteTrack chỉ trích xuất bảy đặc trưng hình học gồm khoảng hở, khoảng cách tâm, IoU, tốc độ lại gần, tốc độ tuyệt đối, số vật thể và độ tin cậy; detector này không được tự train. Phần tự train là mạng MLP nhỏ ba lớp trong `models/collision.pt`, huấn luyện bằng BCELoss trên chính clip của bạn với scaler chỉ fit trên tập train. Lý do chọn đặc trưng hình học là nó chạy nhanh trên GPU 6GB và giải thích được: va chạm là khoảng cách giảm về không trong vài frame liên tiếp. Cấu hình ngưỡng xác suất, số frame liên tiếp và cooldown được chọn trên val, không phải trên test. Log huấn luyện ở `docs/train-log.csv`.
+Bài toán là phân loại nhị phân trên từng khung hình: có va chạm hoặc không. Tôi fine-tune MobileNetV3-Small với trọng số ImageNet, thay lớp cuối bằng hai đầu ra rồi huấn luyện bằng CrossEntropyLoss trên tập train đã lọc. Lý do chọn mô hình nhẹ này là GPU 6GB chạy nhanh, dễ giải thích và vẫn đủ cho ảnh 224 pixel. Ở tập train có dùng lật ngang và thay đổi độ sáng nhẹ; tập val và test chỉ resize chuẩn hóa. Ngưỡng xác suất được chọn trên val theo F1 với điều kiện recall tối thiểu 0.80, không dùng test để chọn ngưỡng. Log huấn luyện nằm ở `docs/train-log.csv`, trọng số ở `models/collision.pt`.
 
 ## 4. Đo trung thực
 
-Kết quả test: Recall = <chưa đo>
+Kết quả test: Recall = 0.791
 
-Chưa có số liệu vì clip test và nhãn sự kiện chưa được cung cấp. Sau khi chạy pipeline, dòng metric thật sẽ được ghi tự động vào `docs/test-metrics.txt` với các chỉ số recall, precision, F1 và số báo giả mỗi phút, kèm số clip test, số frame, số sự kiện thật và các mốc thời gian đối chiếu. Phép đo là theo sự kiện, không theo từng frame: một cảnh báo được khớp với một va chạm thật nếu chênh nhau không quá 0.5 giây. Ngưỡng và số frame liên tiếp đã chốt trên val trước khi chạy lượt test duy nhất. Ba lỗi thật sẽ được kèm ảnh trong `docs/error-analysis.md` và `docs/errors/`, với giới hạn là clip quay trong điều kiện ánh sáng và nền hạn chế.
+Đã đo xong trên 573 ảnh test riêng gồm 292 ảnh va chạm và 281 ảnh không va chạm, với ngưỡng 0.45 được chọn trên val. Recall đạt 0.791, precision 0.713, F1 0.750 và accuracy 0.731; recall gần nhưng chưa đạt mục tiêu 0.80 đặt ra ở mục 1, và tôi không chỉnh lại cấu hình trên test. Các dòng metric và số TP/FP/FN/TN nằm trong `docs/test-metrics.txt`. Ba lỗi đã xem ảnh cụ thể: `test/collision/00178.jpg` và `test/collision/02504.jpg` là sót va chạm trong cảnh ban đêm, tối, vật bị che và tín hiệu chỉ rõ qua vài frame liên tiếp; `test/normal/00206.jpg` là báo giả khi xe bán tải màu vàng đi sát bên phải dưới nắng gắt. Ảnh lỗi đã làm mờ biển số tại `docs/error-images/`. Giới hạn của phép đo là ảnh dashcam trong một số điều kiện thời tiết và ánh sáng nhất định; dataset không có video ID nên việc gom khối ảnh liên tiếp chỉ giảm chứ không loại hẳn rò rỉ theo video gốc.
+
+Sót va chạm trong ảnh ban đêm (đã làm mờ biển số):
+
+![Sót va chạm ban đêm](docs/error-images/fn_01.jpg)
+
+Báo giả khi xe bán tải đi sát bên phải dưới nắng gắt:
+
+![Báo giả xe đi ngang](docs/error-images/fp_03.jpg)
 
 ## 5. App
 
-App mở webcam hoặc một file video, chạy detector và tracker trên từng frame, sau đó đưa bảy đặc trưng vào bộ phân loại đã train để tính xác suất va chạm. Khi xác suất vượt ngưỡng trong N frame liên tiếp, app hiện chữ COLLISION màu đỏ, vẽ hộp quanh các vật thể kèm ID, ghi mốc thời gian vào file log và lưu một số ảnh cảnh báo. Logic N frame và cooldown giúp cảnh báo ổn định thay vì chớp theo từng frame. Demo: docs/demo/app-output.mp4. Nếu không quay được webcam, app chạy lại trên clip test và xuất cùng định dạng để Coach kiểm tra.
+App đọc webcam, file video hoặc một chuỗi ảnh test, chuẩn hóa từng khung hình về 224 pixel rồi đưa qua MobileNetV3 đã fine-tune để lấy xác suất va chạm. Khi xác suất vượt ngưỡng trong N frame liên tiếp, app hiện chữ COLLISION, ghi mốc thời gian và lưu vài ảnh cảnh báo; logic N frame và cooldown giúp tín hiệu không chớp theo từng frame. Phần dưới khung hình được làm mờ trước khi lưu demo để giảm nguy cơ lộ biển số. Demo: docs/demo/app-output.mp4. Nếu không có webcam, chạy app trên chuỗi ảnh test để xem lại cách cảnh báo hoạt động.
 
 ## 6. Thử nghiệm thêm (tuỳ chọn)
 
-Chưa có thử nghiệm thêm trong bản khung này. Sau khi có dữ liệu thật, thử nghiệm dự kiến là so sánh giữa cảnh báo sau N frame liên tiếp và cảnh báo ngay khi vượt ngưỡng một frame, trên cùng tập val với cùng một model. Kết quả sẽ được ghi rõ là cấu hình nào được chọn và lý do, đồng thời giữ nguyên tập test cho lượt đo cuối.
+Chưa có thử nghiệm thêm trong bản này. Sau khi có kết quả thật, thử nghiệm dự kiến là so sánh ngưỡng cố định 0.5 với ngưỡng tối ưu chọn trên val, báo rõ cấu hình nào được chọn và kết quả trên cùng tập val. Một hướng khác là thay MobileNetV3 bằng EfficientNet nhẹ hơn để so sánh độ trễ và F1 trên cùng một tập val, rồi mới đo lại test một lần duy nhất.
 
 ## 7. Hạn chế và bước tiếp
 
-App sẽ hỏng khi vật thể quá nhỏ so với khung hình, khi hai vật bị che khuất làm tracker đổi ID, hoặc khi va chạm diễn ra nhanh hơn số frame liên tiếp cần thiết để cảnh báo. Ánh sáng yếu và nền có nhiều vật chuyển động cũng làm tăng báo giả. Nếu có thêm một tuần, tôi sẽ quay thêm nguồn ở buổi khác, thử augment độ sáng và tốc độ di chuyển, đồng thời cải thiện tracker bằng cách hiệu chỉnh ngưỡng confidence trên val trước khi đo lại test.
+App sẽ hỏng khi va chạm xảy ra ngoài tầm nhìn của camera, khi xe bị che khuất hoặc khi thời tiết tối làm ảnh nhiễu. Vì mô hình học trên ảnh dashcam nên có thể báo giả khi có vật thể đi ngang gần camera nhưng không va chạm thật. Nếu có thêm một tuần, tôi sẽ xin phép và tự quay thêm vài clip tại chỗ để kiểm tra khả năng chuyển miền, thử augment ánh sáng và mưa trên val, đồng thời thay logic N frame bằng tracking thực tế để bớt báo giả.
 
 ## 8. Cách chạy lại
 
@@ -41,13 +48,14 @@ Từ gốc repo, dùng Python 3.12 chứ không dùng python3 3.14 mặc định
 python3.12 -m venv .venv
 .venv/bin/python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python src/extract_frames.py --stride 15
-.venv/bin/python src/features.py --frame-stride 2
+curl -L -o /tmp/opencode/kaggle/crash-or-not.zip \
+  "https://www.kaggle.com/api/v1/datasets/download/mdfahimbinamin/car-crash-or-collision-prediction-dataset"
+.venv/bin/python src/prepare_data.py --zip /tmp/opencode/kaggle/crash-or-not.zip
 .venv/bin/python src/train.py
 .venv/bin/python src/train.py --final
-.venv/bin/python src/app.py --source 0 --save
+.venv/bin/python src/app.py --image-dir data/kaggle/splits/test --save --no-show
 .venv/bin/python src/evaluate.py
 python verify.py
 ```
 
-Dữ liệu đặt tại `data/videos/` với tên `train_*.mp4`, `val_*.mp4`, `test_*.mp4`; nhãn sự kiện tại `data/events.csv`; trọng số tự train tại `models/collision.pt` và cấu hình ngưỡng tại `models/config.json`. Trọng số detector `yolo11n.pt` sẽ được Ultralytics tải tự động về gốc repo nếu chưa có; nếu lưu ngoài Git thì ghi link và vị trí đặt lại vào đây. Log train ở `docs/train-log.csv`, log test ở `docs/test-metrics.txt`.
+Zip và ảnh giải nén đặt ngoài Git tại `/tmp/opencode/kaggle/` và `data/kaggle/`; nếu máy khác chạy lại thì tải lại bằng lệnh curl trên rồi chạy `prepare_data.py`. Trọng số tự train ở `models/collision.pt`, ngưỡng và cấu hình ở `models/config.json`, log train ở `docs/train-log.csv`, log test ở `docs/test-metrics.txt`.

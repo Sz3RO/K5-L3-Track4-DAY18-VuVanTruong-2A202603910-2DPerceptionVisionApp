@@ -1,13 +1,11 @@
-"""App phát hiện va chạm realtime từ webcam hoặc video.
+"""App realtime: ảnh/webcam → xác suất va chạm → cảnh báo sau N frame.
 
-Kết hợp:
-- YOLO11n + ByteTrack để tìm và theo dõi vật thể (pretrained, không tự train);
-- bộ phân loại va chạm tự train trên clip của bạn (models/collision.pt);
-- cảnh báo sau N frame liên tiếp vượt ngưỡng, có cooldown.
+Model là MobileNetV3 đã fine-tune trên dữ liệu Kaggle (models/collision.pt).
+YOLO không còn được dùng trong phiên bản này.
 
 Chạy:
     .venv/bin/python src/app.py --source 0 --save
-    .venv/bin/python src/app.py --source data/videos/test_01.mp4 --save --no-show
+    .venv/bin/python src/app.py --image-dir data/kaggle/splits/test --save --no-show
 """
 from __future__ import annotations
 
@@ -19,30 +17,71 @@ from pathlib import Path
 import cv2
 import numpy as np
 import torch
-from ultralytics import YOLO
+from PIL import Image
+from torchvision import models, transforms
 
-from common import (
-    DEMO,
-    FEATURES,
-    ensure_dirs,
-    frame_features,
-    load_config,
-    standardize,
-    write_csv,
-)
-from train import CollisionNet
+from common import DEMO, ensure_dirs, load_config, write_csv
+from train import build_model
 
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--source", default="0", help="0 = webcam, hoặc đường dẫn video")
-    p.add_argument("--weights", default=None)
+    p.add_argument("--image-dir", default=None, help="Chạy demo bằng chuỗi ảnh trong thư mục này")
     p.add_argument("--model", default="models/collision.pt")
     p.add_argument("--config", default="models/config.json")
     p.add_argument("--no-show", action="store_true")
-    p.add_argument("--save", action="store_true", help="Lưu output video và ảnh vào docs/demo/")
-    p.add_argument("--max-frames", type=int, default=0, help="0 = chạy tới hết")
+    p.add_argument("--save", action="store_true")
+    p.add_argument("--max-frames", type=int, default=0)
+    p.add_argument("--fps", type=float, default=5.0, help="FPS khi chạy từ image-dir")
     return p.parse_args()
+
+
+def make_transform(cfg: dict) -> transforms.Compose:
+    return transforms.Compose([
+        transforms.Resize((int(cfg["img_size"]), int(cfg["img_size"]))),
+        transforms.ToTensor(),
+        transforms.Normalize(cfg["mean"], cfg["std"]),
+    ])
+
+
+def load_frames(args, root: Path):
+    """Trả về generator các ảnh BGR."""
+    if args.image_dir:
+        folder = root / args.image_dir
+        paths = sorted(p for p in folder.rglob("*") if p.suffix.lower() in {".jpg", ".jpeg", ".png"})
+        if not paths:
+            print(f"Không thấy ảnh trong {folder}")
+            return iter(()), args.fps, None
+        h = w = None
+        for p in paths:
+            img = cv2.imread(str(p))
+            if img is None:
+                continue
+            h, w = img.shape[:2]
+            break
+        return (cv2.imread(str(p)) for p in paths if cv2.imread(str(p)) is not None), args.fps, (w, h)
+
+    source = int(args.source) if args.source.isdigit() else str(root / args.source)
+    cap = cv2.VideoCapture(source)
+    if not cap.isOpened():
+        print(f"Không mở được nguồn: {args.source}")
+        return iter(()), 30.0, None
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) or 640
+    h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)) or 480
+
+    def gen():
+        try:
+            while True:
+                ok, frame = cap.read()
+                if not ok:
+                    break
+                yield frame
+        finally:
+            cap.release()
+
+    return gen(), fps, (w, h)
 
 
 def main() -> int:
@@ -50,118 +89,82 @@ def main() -> int:
     ensure_dirs()
     root = Path(__file__).resolve().parents[1]
     cfg = load_config(root / args.config)
-    weights = args.weights or cfg["detector"]
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    detector = YOLO(str(root / weights) if (root / weights).exists() else weights)
-    net = CollisionNet()
-    state = torch.load(root / args.model, map_location="cpu")
-    net.load_state_dict(state)
-    net.eval()
+    model = build_model(len(cfg["classes"]))
+    model.load_state_dict(torch.load(root / args.model, map_location="cpu"))
+    model.to(device).eval()
+    transform = make_transform(cfg)
+    collision_idx = int(cfg.get("collision_idx", cfg["classes"].index("collision")))
+    threshold = float(cfg["threshold"])
+    n_frames = int(cfg["n_frames"])
+    cooldown = float(cfg["cooldown_s"])
 
-    source = int(args.source) if args.source.isdigit() else str(root / args.source)
-    cap = cv2.VideoCapture(source)
-    if not cap.isOpened():
-        print(f"Không mở được nguồn: {args.source}")
+    frames, fps, size = load_frames(args, root)
+    if size is None:
         return 1
-    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
-    w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) or 640
-    h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)) or 480
-    diag = float(np.hypot(w, h)) or 1.0
+    w, h = size
 
     writer = None
     if args.save:
-        out_path = DEMO / "app-output.mp4"
-        writer = cv2.VideoWriter(str(out_path), cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
-        print(f"Lưu video demo: {out_path}")
+        writer = cv2.VideoWriter(str(DEMO / "app-output.mp4"),
+                                 cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
+        print(f"Lưu demo: {DEMO / 'app-output.mp4'}")
 
-    n_frames = int(cfg["n_frames"])
-    p_thr = float(cfg["p_threshold"])
-    cooldown = float(cfg["cooldown_s"])
     recent: deque[bool] = deque(maxlen=n_frames)
-    prev_pairs: dict[tuple[int, int], float] = {}
     last_alert = -1e9
     alerts: list[float] = []
     saved = 0
     idx = 0
     t0 = time.time()
 
-    while True:
-        ok, frame = cap.read()
-        if not ok:
-            break
+    for frame in frames:
         if args.max_frames and idx >= args.max_frames:
             break
         t = idx / fps
-
-        result = detector.track(
-            frame,
-            persist=True,
-            tracker="bytetrack.yaml",
-            classes=cfg["classes"],
-            conf=float(cfg["det_conf"]),
-            imgsz=int(cfg["imgsz"]),
-            device=cfg.get("device", 0),
-            verbose=False,
-        )[0]
-        boxes = result.boxes
-        if boxes is None or len(boxes) == 0:
-            xyxy = np.zeros((0, 4), dtype=np.float32)
-            ids = np.zeros(0, dtype=int)
-            conf = np.zeros(0, dtype=np.float32)
-        else:
-            xyxy = boxes.xyxy.cpu().numpy().astype(np.float32)
-            ids = (boxes.id.cpu().numpy().astype(int) if boxes.id is not None
-                   else np.arange(len(xyxy), dtype=int))
-            conf = boxes.conf.cpu().numpy().astype(np.float32)
-
-        vec, prev_pairs = frame_features(xyxy, ids, conf, prev_pairs, diag)
-        x = standardize(vec.reshape(1, -1), cfg)
+        rgb = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+        x = transform(rgb).unsqueeze(0).to(device)
         with torch.no_grad():
-            prob = float(net(torch.from_numpy(x))[0])
+            prob = float(torch.softmax(model(x), dim=1)[0, collision_idx])
 
-        recent.append(prob >= p_thr)
-        is_alert = len(recent) == n_frames and all(recent) and (t - last_alert) >= cooldown
+        recent.append(prob >= threshold)
+        is_alert = (len(recent) == n_frames and all(recent)
+                    and (t - last_alert) >= cooldown)
         if is_alert:
             alerts.append(t)
             last_alert = t
-            if args.save and saved < 20:
-                cv2.imwrite(str(DEMO / f"alert_{saved:02d}.jpg"), frame)
-                saved += 1
 
         view = frame.copy()
-        for i, box in enumerate(xyxy):
-            p1 = (int(box[0]), int(box[1]))
-            p2 = (int(box[2]), int(box[3]))
-            cv2.rectangle(view, p1, p2, (0, 255, 0), 2)
-            cv2.putText(view, f"id{int(ids[i])}", (p1[0], max(16, p1[1] - 6)),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 1)
-        label = "COLLISION!" if is_alert else f"p={prob:.2f}"
+        if args.save:
+            # Làm mờ phần dưới khung hình để giảm nguy cơ lộ biển số khi chia sẻ demo.
+            lower = int(h * 0.7)
+            view[lower:, :, :] = cv2.GaussianBlur(view[lower:, :, :], (0, 0), 9)
+            if is_alert and saved < 20:
+                cv2.imwrite(str(DEMO / f"alert_{saved:02d}.jpg"), view)
+                saved += 1
         color = (0, 0, 255) if is_alert else (255, 255, 0)
+        label = "COLLISION!" if is_alert else f"p={prob:.2f}"
         cv2.putText(view, label, (16, 36), cv2.FONT_HERSHEY_SIMPLEX, 1.0, color, 3)
         cv2.putText(view, f"frame {idx}  t={t:.1f}s", (16, h - 12),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
-
         if writer is not None:
             writer.write(view)
         if not args.no_show:
             cv2.imshow("Collision app", view)
             if cv2.waitKey(1) & 0xFF == ord("q"):
                 break
-        if idx % 100 == 0:
+        if idx % 50 == 0:
             print(f"frame={idx} t={t:.1f}s p={prob:.3f} alerts={len(alerts)}", flush=True)
         idx += 1
 
-    cap.release()
     if writer is not None:
         writer.release()
     cv2.destroyAllWindows()
-
     if args.save:
-        write_csv(DEMO / "events.csv",
-                  [{"t_sec": f"{t:.3f}"} for t in alerts], ["t_sec"])
+        write_csv(DEMO / "events.csv", [{"t_sec": f"{t:.3f}"} for t in alerts], ["t_sec"])
     elapsed = max(time.time() - t0, 1e-6)
-    print(f"Xử lý {idx} frame trong {elapsed:.1f}s (~{idx / elapsed:.1f} FPS)")
-    print(f"Sự kiện cảnh báo: {len(alerts)} tại {[round(t, 2) for t in alerts]}")
+    print(f"Xử lý {idx} ảnh/frame trong {elapsed:.1f}s (~{idx / elapsed:.1f} FPS)")
+    print(f"Cảnh báo: {len(alerts)} tại {[round(t, 2) for t in alerts]}")
     return 0
 
 

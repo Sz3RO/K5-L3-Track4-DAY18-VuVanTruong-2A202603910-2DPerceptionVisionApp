@@ -17,3 +17,5 @@ dataset/labels/*.cache
 /data/manifest.csv
 /data/frames_index.csv
 /docs/errors/
+/data/kaggle/raw/
+/data/kaggle/splits/
