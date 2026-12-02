@@ -1,0 +1,11 @@
+# Kết quả test — cấu hình temporal (đã chốt trên val)
+
+Kết quả test: Recall = 0.886
+Kết quả test: Precision = 0.795
+Kết quả test: F1 = 0.838
+Kết quả test: Accuracy = 0.780
+
+- Số chuỗi 3 frame test: 177
+- Ngưỡng chọn trên val: 0.25 (recall mục tiêu 0.9)
+- TP / FP / FN / TN: 101 / 26 / 13 / 37
+- Log train: docs/train-log-temporal.csv · Cấu hình: models/config-temporal.json

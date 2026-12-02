@@ -35,6 +35,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--lr", type=float, default=1e-4)
     p.add_argument("--img-size", type=int, default=224)
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--recall-target", type=float, default=0.80,
+                   help="Recall tối thiểu trên val khi chọn ngưỡng; ưu recall hơn F1.")
     p.add_argument("--final", action="store_true")
     return p.parse_args()
 
@@ -145,9 +147,10 @@ def main() -> int:
     # Chọn ngưỡng CHỈ trên val.
     val_probs, val_labels = predict(model, val_loader, device, collision_idx)
     best = None
-    for thr in np.arange(0.30, 0.81, 0.05):
+    for thr in np.arange(0.20, 0.81, 0.05):
         met = frame_metrics(val_probs, val_labels, collision_idx, float(thr))
-        key = (met["recall"] >= 0.80, met["f1"], met["accuracy"])
+        # Cấu hình an toàn: ưu tiên recall dat mục tiêu, sau đó mới tối đa F1.
+        key = (met["recall"] >= args.recall_target, met["f1"], met["accuracy"])
         if best is None or key > best[0]:
             best = (key, float(thr), met)
     threshold = best[1]

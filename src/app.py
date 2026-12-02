@@ -33,6 +33,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--no-show", action="store_true")
     p.add_argument("--save", action="store_true")
     p.add_argument("--max-frames", type=int, default=0)
+    p.add_argument("--temporal", action="store_true", help="Dùng model 3-frame (cấu hình cuối)")
     p.add_argument("--fps", type=float, default=5.0, help="FPS khi chạy từ image-dir")
     return p.parse_args()
 
@@ -91,10 +92,15 @@ def main() -> int:
     cfg = load_config(root / args.config)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    model = build_model(len(cfg["classes"]))
+    if args.temporal:
+        from temporal import build_temporal_model, stack_frames
+        model = build_temporal_model()
+        frame_buffer: deque[np.ndarray] = deque(maxlen=3)
+    else:
+        model = build_model(len(cfg["classes"]))
+        transform = make_transform(cfg)
     model.load_state_dict(torch.load(root / args.model, map_location="cpu"))
     model.to(device).eval()
-    transform = make_transform(cfg)
     collision_idx = int(cfg.get("collision_idx", cfg["classes"].index("collision")))
     threshold = float(cfg["threshold"])
     n_frames = int(cfg["n_frames"])
@@ -122,8 +128,14 @@ def main() -> int:
         if args.max_frames and idx >= args.max_frames:
             break
         t = idx / fps
-        rgb = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-        x = transform(rgb).unsqueeze(0).to(device)
+        if args.temporal:
+            frame_buffer.append(frame)
+            if len(frame_buffer) < 3:
+                continue
+            x = stack_frames(list(frame_buffer), int(cfg["img_size"])).to(device)
+        else:
+            rgb = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+            x = transform(rgb).unsqueeze(0).to(device)
         with torch.no_grad():
             prob = float(torch.softmax(model(x), dim=1)[0, collision_idx])
 

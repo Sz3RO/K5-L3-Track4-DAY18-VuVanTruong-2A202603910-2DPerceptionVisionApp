@@ -1,0 +1,36 @@
+{
+  "dataset": "mdfahimbinamin/car-crash-or-collision-prediction-dataset",
+  "license": "Apache 2.0",
+  "source": "BDD100K dashcam frames",
+  "model": "mobilenet_v3_small",
+  "img_size": 224,
+  "batch": 64,
+  "threshold": 0.3,
+  "n_frames": 3,
+  "cooldown_s": 0.8,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "classes": [
+    "collision",
+    "normal"
+  ],
+  "collision_idx": 0,
+  "val_metrics": {
+    "tp": 276,
+    "fp": 159,
+    "fn": 22,
+    "tn": 155,
+    "precision": 0.6345,
+    "recall": 0.9262,
+    "f1": 0.7531,
+    "accuracy": 0.7042
+  }
+}

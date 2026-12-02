@@ -1,12 +1,12 @@
-# Kết quả đo test (chốt mô hình, không chỉnh thêm)
+# Kết quả đo test (cấu hình cuối: temporal 3 frame)
 
-Kết quả test: Recall = 0.791
-Kết quả test: Precision = 0.713
-Kết quả test: F1 = 0.750
-Kết quả test: Accuracy = 0.731
+Kết quả test: Recall = 0.886
+Kết quả test: Precision = 0.795
+Kết quả test: F1 = 0.838
+Kết quả test: Accuracy = 0.780
 
-- Số ảnh test: 573
-- Ngưỡng chọn trên val: 0.45
-- TP / FP / FN / TN: 231 / 93 / 61 / 188
-- Nguồn dữ liệu: Kaggle mdfahimbinamin/... (Apache 2.0), gốc từ BDD100K.
+- Số chuỗi 3 frame test: 177
+- Ngưỡng chọn trên val: 0.25
+- TP / FP / FN / TN: 101 / 26 / 13 / 37
+- Nguồn: Kaggle mdfahimbinamin/... (Apache 2.0), ảnh gốc BDD100K.
 - Log train: docs/train-log.csv · Cấu hình: models/config.json

@@ -1,7 +1,7 @@
-# Phân tích lỗi trên test
+# Phân tích lỗi trên test (cấu hình cuối)
 
-Tổng ảnh test 573; TP=231, FP=93, FN=61, TN=188.
+Tổng chuỗi test 177; TP=101, FP=26, FN=13, TN=37.
 
-1. **FN (sót va chạm)**: ảnh gốc `test/collision/00178.jpg` (bản đã làm mờ biển số: `docs/error-images/fn_01.jpg`). Nguyên nhân cần kiểm: ảnh chụp ban đêm/tối, vật bị che, hoặc tín hiệu va chạm chỉ rõ qua vài frame liên tiếp nên một ảnh tĩnh không thể hiện sự kiện.
-2. **FN (sót va chạm)**: ảnh gốc `test/collision/02504.jpg` (bản đã làm mờ biển số: `docs/error-images/fn_02.jpg`). Nguyên nhân cần kiểm: ảnh chụp ban đêm/tối, vật bị che, hoặc tín hiệu va chạm chỉ rõ qua vài frame liên tiếp nên một ảnh tĩnh không thể hiện sự kiện.
-3. **FP (báo giả)**: ảnh gốc `test/normal/00206.jpg` (bản đã làm mờ biển số: `docs/error-images/fp_03.jpg`). Nguyên nhân cần kiểm: ảnh chụp ban đêm/tối, vật bị che, hoặc tín hiệu va chạm chỉ rõ qua vài frame liên tiếp nên một ảnh tĩnh không thể hiện sự kiện.
+1. **FN (sót va chạm)** ở chuỗi 23, ảnh giữa `test/collision/07126.jpg` (bản làm mờ: `docs/error-images/fn_01.jpg`). Nguyên nhân cần kiểm: ban đêm/tối, che khuất, hoặc va chạm chỉ rõ qua chuyển động giữa các frame.
+2. **FN (sót va chạm)** ở chuỗi 24, ảnh giữa `test/collision/07127.jpg` (bản làm mờ: `docs/error-images/fn_02.jpg`). Nguyên nhân cần kiểm: ban đêm/tối, che khuất, hoặc va chạm chỉ rõ qua chuyển động giữa các frame.
+3. **FP (báo giả)** ở chuỗi 118, ảnh giữa `test/normal/01151.jpg` (bản làm mờ: `docs/error-images/fp_03.jpg`). Nguyên nhân cần kiểm: ban đêm/tối, che khuất, hoặc va chạm chỉ rõ qua chuyển động giữa các frame.
